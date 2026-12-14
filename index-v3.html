@@ -1,0 +1,336 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>اسکنر نوبیتکس - نسخه سوم آزمایشی</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#9aabc2;--line:#26354b;--green:#32c48d;--red:#ff6b78;--gold:#f2c66d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#edf3fb;font-family:Tahoma,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:15px 10px 35px}
+h1{font-size:21px}.sub,.muted,footer{color:var(--muted);font-size:11px;line-height:1.9}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px}
+.card small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.card strong{font-size:17px}
+.notice{background:#332b18;border:1px solid #66522a;color:#f5d99a;padding:11px;border-radius:12px;font-size:11px;line-height:2;margin:12px 0}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+input,select,button{background:var(--panel);border:1px solid var(--line);color:#edf3fb;border-radius:9px;padding:10px;font:inherit;font-size:12px}
+input{flex:1;min-width:130px}button{cursor:pointer;background:#1c3852}
+.status{margin:10px 0;color:var(--muted);font-size:11px;line-height:2}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0 20px}
+table{width:100%;border-collapse:collapse;min-width:900px;background:var(--panel)}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap}
+th{color:var(--muted);background:#172439}
+.pos{color:var(--green)}.neg{color:var(--red)}.score{color:var(--gold);font-weight:bold}
+h2{font-size:17px;margin-top:25px}
+.tag{border:1px solid var(--line);border-radius:7px;padding:3px 6px}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>اسکنر هوشمند نوبیتکس - نسخه سوم</h1>
+<div class="sub">پایش بازار و معاملات فرضی · بدون اتصال به حساب و بدون سفارش واقعی</div>
+<div class="status" id="conn">در انتظار اتصال...</div>
+</header>
+
+<div class="cards">
+<div class="card"><small>بازارهای فعال</small><strong id="count">—</strong></div>
+<div class="card"><small>واجد شرایط اولیه</small><strong id="eligible">—</strong></div>
+<div class="card"><small>معاملات فرضی ثبت‌شده</small><strong id="paperCount">۰</strong></div>
+<div class="card"><small>آخرین به‌روزرسانی</small><strong id="updated">—</strong></div>
+</div>
+
+<div class="notice">
+این نسخه فقط از اطلاعات عمومی بازار استفاده می‌کند. هیچ رمز، کلید API یا اطلاعات حساب دریافت نمی‌کند و هیچ خریدوفروش واقعی انجام نمی‌دهد.
+معاملات این بخش کاملاً فرضی هستند. کارمزد تخمینی هر سمت معامله ۰٫۲٪ در نظر گرفته شده است.
+</div>
+
+<h2>اسکن بازار</h2>
+<div class="controls">
+<input id="search" placeholder="جست‌وجوی نماد مثل BTC یا ETH">
+<select id="market">
+<option value="all">همه بازارها</option>
+<option value="rls">بازارهای ریالی</option>
+<option value="usdt">بازارهای تتری</option>
+</select>
+<select id="filter">
+<option value="all">همه وضعیت‌ها</option>
+<option value="ready">فقط واجد شرایط</option>
+<option value="blocked">ردشده‌ها</option>
+<option value="nodata">داده ناکافی</option>
+</select>
+<button id="refresh">به‌روزرسانی</button>
+</div>
+<div class="status" id="status">در حال دریافت اطلاعات...</div>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>بازار</th><th>قیمت</th><th>تغییر ۲۴ساعته</th>
+<th>حجم USDT</th><th>اسپرد</th><th>روند ۱۵دقیقه</th>
+<th>روند یک‌ساعته</th><th>رشد حجم</th><th>وضعیت</th><th>امتیاز</th>
+</tr></thead>
+<tbody id="rows"><tr><td colspan="10">در انتظار داده...</td></tr></tbody>
+</table>
+</div>
+
+<h2>معاملات فرضی و بررسی نتیجه</h2>
+<div class="notice">
+هر سیگنال واجد شرایط با قیمت همان لحظه ثبت می‌شود. نتیجه در ۱۵ دقیقه، یک ساعت و چهار ساعت بررسی می‌شود.
+اگر صفحه بسته باشد، بررسی در اولین به‌روزرسانی بعدی انجام خواهد شد؛ بنابراین زمان ثبت نتیجه ممکن است کمی دیرتر باشد.
+</div>
+<div class="controls">
+<button id="export">دریافت فایل گزارش معاملات</button>
+</div>
+<div class="status" id="paperStatus">سابقه معاملات در حافظه همین مرورگر نگهداری می‌شود.</div>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>بازار</th><th>قیمت ورود فرضی</th><th>زمان ثبت</th>
+<th>۱۵ دقیقه</th><th>یک ساعت</th><th>چهار ساعت</th><th>وضعیت</th>
+</tr></thead>
+<tbody id="paperRows"><tr><td colspan="7">هنوز معامله فرضی ثبت نشده است.</td></tr></tbody>
+</table>
+</div>
+
+<footer>
+منبع داده: API عمومی نوبیتکس. فیلترها مطابق نسخه دوم حفظ شده‌اند:
+حجم حداقل ۱۰٬۰۰۰ USDT، اسپرد حداکثر ۰٫۸۰٪، روند مثبت در دو بازه،
+رشد حجم حداقل ۱٫۳ برابر و جلوگیری از جهش شدید.
+این ابزار توصیه خرید یا تضمین سود نیست.
+</footer>
+</main>
+
+<script>
+'use strict';
+const API='https://apiv2.nobitex.ir';
+const CANDLE_LIMIT=12,CANDLE_REFRESH=300000,MAIN_REFRESH=30000;
+const MIN_VOLUME_USDT=10000,MAX_SPREAD_PCT=.80;
+const MAX_JUMP_15M=4,MAX_JUMP_1H=9;
+const FEE=.002;
+const STORE='nobitex_v3_paper_trades';
+let records=[],candleCache=new Map(),candleBusy=false,lastCandleFetch=0;
+let trades=[];
+const $=id=>document.getElementById(id);
+const num=x=>{const v=Number(x);return Number.isFinite(v)?v:0};
+const fmt=(x,d=2)=>num(x).toLocaleString('fa-IR',{maximumFractionDigits:d});
+const compact=x=>{x=num(x);if(x>=1e9)return fmt(x/1e9,2)+' میلیارد';if(x>=1e6)return fmt(x/1e6,2)+' میلیون';if(x>=1e3)return fmt(x/1e3,1)+' هزار';return fmt(x,0)};
+const pct=(a,b)=>b>0?(a/b-1)*100:0;
+
+function parseKey(k){
+ const p=k.toLowerCase().split('-');
+ return {base:p[0]||k,quote:p[1]||'',symbol:(p[0]||'').toUpperCase()+(p[1]==='rls'?'IRT':(p[1]||'').toUpperCase())};
+}
+function median(a){
+ if(!a.length)return 0;
+ const b=[...a].sort((x,y)=>x-y);
+ return b[Math.floor(b.length/2)];
+}
+function loadTrades(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORE)||'[]');
+  trades=Array.isArray(saved)?saved:[];
+ }catch(e){trades=[]}
+}
+function saveTrades(){
+ try{
+  localStorage.setItem(STORE,JSON.stringify(trades.slice(-500)));
+  $('paperStatus').textContent='سابقه معاملات در این مرورگر ذخیره شد.';
+ }catch(e){
+  $('paperStatus').textContent='هشدار: ذخیره مرورگر در دسترس نیست؛ گزارش را دریافت کنید.';
+ }
+}
+function historyUrl(symbol,resolution,from,to){
+ return API+'/market/udf/history?symbol='+encodeURIComponent(symbol)+'&resolution='+resolution+'&from='+from+'&to='+to;
+}
+async function getCandles(symbol,resolution){
+ const now=Math.floor(Date.now()/1000),from=now-60*60*60;
+ const r=await fetch(historyUrl(symbol,resolution,from,now),{cache:'no-store'});
+ if(!r.ok)throw new Error('خطای دریافت کندل');
+ const d=await r.json();
+ if(d.s!=='ok'||!Array.isArray(d.c)||d.c.length<3)return null;
+ return d;
+}
+function candleMetrics(d){
+ if(!d||!d.c||d.c.length<3)return null;
+ const c=d.c.map(num),v=(d.v||[]).map(num);
+ const last=c[c.length-1],prev=c[c.length-2];
+ const prior=v.slice(Math.max(0,v.length-9),Math.max(0,v.length-1)).filter(x=>x>0);
+ const base=median(prior),latestVol=v.length?v[v.length-1]:0;
+ return {trend:pct(last,prev),lastMove:pct(last,prev),volumeRatio:base>0?latestVol/base:0};
+}
+async function refreshCandles(candidates,force=false){
+ if(candleBusy)return;
+ if(!force&&Date.now()-lastCandleFetch<CANDLE_REFRESH)return;
+ candleBusy=true;lastCandleFetch=Date.now();
+ const chosen=[...candidates].sort((a,b)=>b.volumeUsdt-a.volumeUsdt).slice(0,CANDLE_LIMIT);
+ for(const x of chosen){
+  try{
+   const [m15,m60]=await Promise.all([getCandles(x.symbol,'15'),getCandles(x.symbol,'60')]);
+   candleCache.set(x.key,{m15:candleMetrics(m15),m60:candleMetrics(m60),at:Date.now()});
+  }catch(e){
+   candleCache.set(x.key,{m15:null,m60:null,at:Date.now(),error:true});
+  }
+ }
+ candleBusy=false;
+}
+function evaluate(x){
+ const c=candleCache.get(x.key),a=c?.m15,b=c?.m60,has=!!(a&&b);
+ const spreadOK=x.spreadPct>0&&x.spreadPct<=MAX_SPREAD_PCT;
+ const liquidityOK=x.volumeUsdt>=MIN_VOLUME_USDT;
+ const trendOK=has&&a.trend>0&&b.trend>0;
+ const jumpBlocked=has&&(a.lastMove>MAX_JUMP_15M||b.lastMove>MAX_JUMP_1H);
+ const volumeOK=has&&a.volumeRatio>=1.3;
+ const reasons=[];
+ if(!liquidityOK)reasons.push('حجم کم');
+ if(!spreadOK)reasons.push('اسپرد نامناسب');
+ if(!has)reasons.push('داده کندل ناکافی');
+ else{
+  if(!trendOK)reasons.push('روند تأیید نشد');
+  if(jumpBlocked)reasons.push('جهش شدید');
+  if(!volumeOK)reasons.push('رشد حجم تأیید نشد');
+ }
+ const ready=liquidityOK&&spreadOK&&has&&trendOK&&!jumpBlocked&&volumeOK;
+ const liqScore=Math.max(0,Math.min(100,50+Math.log10(Math.max(1,x.volumeUsdt/MIN_VOLUME_USDT))*25));
+ const spreadScore=Math.max(0,Math.min(100,100-x.spreadPct*100));
+ const trendScore=has?Math.max(0,Math.min(100,50+a.trend*5+b.trend*3)):0;
+ const volScore=has?Math.max(0,Math.min(100,a.volumeRatio*35)):0;
+ const score=has?Math.round(liqScore*.25+spreadScore*.20+trendScore*.30+volScore*.25):0;
+ return {...x,m15:a,m60:b,ready,jumpBlocked,reasons,score,has};
+}
+function latestTradeFor(key){
+ return trades.filter(t=>t.key===key).sort((a,b)=>b.time-a.time)[0];
+}
+function addPaperSignals(){
+ const now=Date.now();
+ records.map(evaluate).filter(x=>x.ready).forEach(x=>{
+  const last=latestTradeFor(x.key);
+  if(last&&now-last.time<4*60*60*1000)return;
+  trades.push({
+   id:x.key+'_'+now,key:x.key,base:x.base,quote:x.quote,
+   entry:x.last,time:now,checks:{},status:'در حال بررسی'
+  });
+ });
+ if(trades.length>500)trades=trades.slice(-500);
+ saveTrades();
+}
+function netReturn(entry,current){
+ if(!(entry>0&&current>0))return null;
+ return ((current/entry)*(1-FEE)*(1-FEE)-1)*100;
+}
+function updatePaper(){
+ const now=Date.now();
+ let changed=false;
+ trades.forEach(t=>{
+  const current=records.find(x=>x.key===t.key)?.last;
+  if(!current||!t.entry)return;
+  [15,60,240].forEach(minutes=>{
+   const name=String(minutes);
+   if(!t.checks[name]&&now>=t.time+minutes*60000){
+    t.checks[name]={price:current,at:now,profit:netReturn(t.entry,current)};
+    changed=true;
+   }
+  });
+  t.status=t.checks['240']?'تکمیل‌شده':'در حال بررسی';
+ });
+ if(changed)saveTrades();
+ renderPaper();
+}
+function renderPaper(){
+ $('paperCount').textContent=fmt(trades.length,0);
+ const rows=[...trades].sort((a,b)=>b.time-a.time).slice(0,100);
+ $('paperRows').innerHTML=rows.map(t=>{
+  const result=m=>t.checks[String(m)]?
+   `<span class="${t.checks[String(m)].profit>=0?'pos':'neg'}">${fmt(t.checks[String(m)].profit,2)}٪</span>`:'در انتظار';
+  return `<tr><td>${t.key.toUpperCase()}</td><td>${fmt(t.entry,8)}</td>
+  <td>${new Date(t.time).toLocaleString('fa-IR')}</td>
+  <td>${result(15)}</td><td>${result(60)}</td><td>${result(240)}</td><td>${t.status}</td></tr>`;
+ }).join('')||'<tr><td colspan="7">هنوز معامله فرضی ثبت نشده است.</td></tr>';
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),m=$('market').value,f=$('filter').value;
+ let a=records.map(evaluate).filter(x=>(m==='all'||x.quote===m)&&(!q||x.base.includes(q)||x.key.toLowerCase().includes(q)));
+ if(f==='ready')a=a.filter(x=>x.ready);
+ if(f==='blocked')a=a.filter(x=>!x.ready&&x.has);
+ if(f==='nodata')a=a.filter(x=>!x.has);
+ a.sort((x,y)=>y.score-x.score);
+ $('rows').innerHTML=a.map(x=>{
+  const price=x.quote==='rls'?fmt(x.last/10,0)+' تومان':fmt(x.last,8)+' USDT';
+  const trend=v=>v?(v.trend>=0?'+':'')+fmt(v.trend,2)+'٪':'—';
+  const state=!x.has?'داده ناکافی':x.ready?'واجد شرایط اولیه':'فیلتر نشده';
+  return `<tr><td><b>${x.base.toUpperCase()}</b><div class="muted">${x.key.toUpperCase()}</div></td>
+  <td>${price}</td><td class="${x.change>=0?'pos':'neg'}">${fmt(x.change,2)}٪</td>
+  <td>${compact(x.volumeUsdt)} USDT</td><td>${fmt(x.spreadPct,3)}٪</td>
+  <td>${trend(x.m15)}</td><td>${trend(x.m60)}</td>
+  <td>${x.m15?fmt(x.m15.volumeRatio,2)+' برابر':'—'}</td>
+  <td>${state}<div class="muted">${x.reasons.join('، ')}</div></td>
+  <td class="score">${x.has?x.score+'/100':'—'}</td></tr>`;
+ }).join('')||'<tr><td colspan="10">موردی پیدا نشد.</td></tr>';
+}
+async function load(force=false){
+ $('conn').textContent='در حال دریافت اطلاعات...';
+ try{
+  const [sr,ob]=await Promise.all([
+   fetch(API+'/market/stats',{cache:'no-store'}),
+   fetch(API+'/v3/orderbook/all',{cache:'no-store'})
+  ]);
+  if(!sr.ok||!ob.ok)throw new Error('پاسخ سرور ناموفق بود');
+  const sd=await sr.json(),od=await ob.json();
+  if(sd.status!=='ok'||od.status!=='ok')throw new Error('پاسخ API معتبر نیست');
+  const stats=sd.stats||{},books=od;
+  const usdtRial=num(stats['usdt-rls']?.latest||stats['usdt-irt']?.latest);
+  const items=[];
+  for(const [key,v] of Object.entries(stats)){
+   if(key==='global'||v.isClosed)continue;
+   const p=parseKey(key),last=num(v.latest),buy=num(v.bestBuy),sell=num(v.bestSell);
+   if(!last||!p.quote)continue;
+   const book=books[p.symbol]||books[p.symbol.toUpperCase()]||{};
+   const mid=(buy+sell)/2;
+   const spreadPct=buy>0&&sell>0&&mid>0?(sell-buy)/mid*100:999;
+   const rawVol=num(v.volumeDst);
+   const volumeUsdt=p.quote==='rls'?(usdtRial>0?rawVol/usdtRial:0):p.quote==='usdt'?rawVol:0;
+   items.push({key,base:p.base,quote:p.quote,symbol:p.symbol,last,change:num(v.dayChange),volumeUsdt,spreadPct});
+  }
+  records=items;
+  await refreshCandles(items,force);
+  addPaperSignals();
+  updatePaper();
+  $('count').textContent=fmt(records.length,0);
+  $('eligible').textContent=fmt(records.filter(x=>evaluate(x).ready).length,0);
+  $('updated').textContent=new Date().toLocaleTimeString('fa-IR');
+  $('conn').textContent='متصل به API عمومی نوبیتکس';
+  $('status').textContent='داده دریافت شد: '+records.length+' بازار. هیچ سفارش واقعی ارسال نمی‌شود.';
+  render();
+ }catch(e){
+  $('conn').textContent='خطا در اتصال';
+  $('status').textContent='دریافت اطلاعات ناموفق بود: '+e.message;
+ }
+}
+function exportReport(){
+ const data=[['بازار','قیمت ورود','زمان ثبت','۱۵ دقیقه سود٪','یک ساعت سود٪','چهار ساعت سود٪','وضعیت']];
+ trades.forEach(t=>data.push([
+  t.key,t.entry,new Date(t.time).toISOString(),
+  t.checks['15']?.profit??'',t.checks['60']?.profit??'',
+  t.checks['240']?.profit??'',t.status
+ ]));
+ const csv='\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='nobitex-paper-report.csv';a.click();
+ URL.revokeObjectURL(url);
+}
+$('refresh').addEventListener('click',()=>load(true));
+$('search').addEventListener('input',render);
+$('market').addEventListener('change',render);
+$('filter').addEventListener('change',render);
+$('export').addEventListener('click',exportReport);
+loadTrades();renderPaper();load(true);
+setInterval(()=>load(false),MAIN_REFRESH);
+</script>
+</body>
+</html>
