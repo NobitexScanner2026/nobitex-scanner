@@ -78,7 +78,7 @@ const $=id=>document.getElementById(id);
 const num=x=>{const v=Number(x);return Number.isFinite(v)?v:0};
 const fmt=(x,d=2)=>num(x).toLocaleString('fa-IR',{maximumFractionDigits:d});
 const compact=x=>{x=num(x);if(x>=1e9)return fmt(x/1e9,2)+' میلیارد';if(x>=1e6)return fmt(x/1e6,2)+' میلیون';if(x>=1e3)return fmt(x/1e3,1)+' هزار';return fmt(x,0)};
-function parseKey(k){const p=k.toLowerCase().split('-');return {base:p[0]||k,quote:p[1]||'',symbol:k.replace(/-/g,'').toUpperCase()}}
+function parseKey(k){const p=k.toLowerCase().split('-');return {base:p[0]||k,quote:p[1]||'',symbol:(p[0]||'').toUpperCase()+(p[1]==='rls'?'IRT':(p[1]||'').toUpperCase())}}
 function median(a){if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]}
 function pct(a,b){return b>0?(a/b-1)*100:0}
 function historyUrl(symbol,resolution,from,to){
