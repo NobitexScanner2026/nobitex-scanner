@@ -100,7 +100,7 @@ h2{font-size:17px;margin-top:25px}
 
 <footer>
 منبع داده: API عمومی نوبیتکس. فیلترها مطابق نسخه دوم حفظ شده‌اند:
-حجم حداقل ۱۰٬۰۰۰ USDT، اسپرد حداکثر ۰٫۸۰٪، روند مثبت در دو بازه،
+حجم حداقل ۱۰٬۰۰۰ USDT up، اسپرد حداکثر ۰٫۸۰٪، روند مثبت در دو بازه،
 رشد حجم حداقل ۱٫۳ برابر و جلوگیری از جهش شدید.
 این ابزار توصیه خرید یا تضمین سود نیست.
 </footer>
@@ -109,7 +109,7 @@ h2{font-size:17px;margin-top:25px}
 <script>
 'use strict';
 const API='https://apiv2.nobitex.ir';
-const CANDLE_LIMIT=12,CANDLE_REFRESH=300000,MAIN_REFRESH=30000;
+const CANDLE_LIMIT=40,CANDLE_REFRESH=300000,MAIN_REFRESH=30000;
 const MIN_VOLUME_USDT=10000,MAX_SPREAD_PCT=.80;
 const MAX_JUMP_15M=4,MAX_JUMP_1H=9;
 const FEE=.002;
@@ -167,16 +167,50 @@ function candleMetrics(d){
 async function refreshCandles(candidates,force=false){
  if(candleBusy)return;
  if(!force&&Date.now()-lastCandleFetch<CANDLE_REFRESH)return;
- candleBusy=true;lastCandleFetch=Date.now();
- const chosen=[...candidates].sort((a,b)=>b.volumeUsdt-a.volumeUsdt).slice(0,CANDLE_LIMIT);
+
+ candleBusy=true;
+ lastCandleFetch=Date.now();
+
+ const chosen=[...candidates]
+  .sort((a,b)=>b.volumeUsdt-a.volumeUsdt)
+  .slice(0,CANDLE_LIMIT);
+
  for(const x of chosen){
   try{
-   const [m15,m60]=await Promise.all([getCandles(x.symbol,'15'),getCandles(x.symbol,'60')]);
-   candleCache.set(x.key,{m15:candleMetrics(m15),m60:candleMetrics(m60),at:Date.now()});
+   const d=await getCandles(x.symbol,'15');
+
+   if(!d||d.c.length<5){
+    candleCache.set(x.key,{m15:null,m60:null,at:Date.now()});
+    continue;
+   }
+
+   const m15=candleMetrics(d);
+   const closes=d.c.map(num);
+   const last=closes.length-1;
+   const oneHour=pct(closes[last],closes[last-4]);
+
+   const m60={
+    trend:oneHour,
+    lastMove:oneHour,
+    volumeRatio:m15?.volumeRatio||0
+   };
+
+   candleCache.set(x.key,{
+    m15,
+    m60,
+    at:Date.now()
+   });
+
   }catch(e){
-   candleCache.set(x.key,{m15:null,m60:null,at:Date.now(),error:true});
+   candleCache.set(x.key,{
+    m15:null,
+    m60:null,
+    at:Date.now(),
+    error:true
+   });
   }
  }
+
  candleBusy=false;
 }
 function evaluate(x){
@@ -275,21 +309,18 @@ function render(){
 async function load(force=false){
  $('conn').textContent='در حال دریافت اطلاعات...';
  try{
-  const [sr,ob]=await Promise.all([
-   fetch(API+'/market/stats',{cache:'no-store'}),
-   fetch(API+'/v3/orderbook/all',{cache:'no-store'})
-  ]);
-  if(!sr.ok||!ob.ok)throw new Error('پاسخ سرور ناموفق بود');
-  const sd=await sr.json(),od=await ob.json();
-  if(sd.status!=='ok'||od.status!=='ok')throw new Error('پاسخ API معتبر نیست');
-  const stats=sd.stats||{},books=od;
+  const sr=await fetch(API+'/market/stats',{cache:'no-store'});
+if(!sr.ok)throw new Error('پاسخ سرور ناموفق بود');
+const sd=await sr.json();
+if(sd.status!=='ok')throw new Error('پاسخ API معتبر نیست');
+const stats=sd.stats||{};
   const usdtRial=num(stats['usdt-rls']?.latest||stats['usdt-irt']?.latest);
   const items=[];
   for(const [key,v] of Object.entries(stats)){
    if(key==='global'||v.isClosed)continue;
    const p=parseKey(key),last=num(v.latest),buy=num(v.bestBuy),sell=num(v.bestSell);
    if(!last||!p.quote)continue;
-   const book=books[p.symbol]||books[p.symbol.toUpperCase()]||{};
+   
    const mid=(buy+sell)/2;
    const spreadPct=buy>0&&sell>0&&mid>0?(sell-buy)/mid*100:999;
    const rawVol=num(v.volumeDst);
