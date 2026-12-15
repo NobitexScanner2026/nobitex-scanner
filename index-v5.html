@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>اسکنر هوشمند نوبیتکس و اقتصاد AI | نسخه ۵</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364d;--txt:#e8eef8;--muted:#9aabc2;--green:#32c48d;--red:#ff6b78;--yellow:#f4c66a;--blue:#73a9ff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b 45%,#0b1220);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;font-size:14px}header{padding:20px 16px 14px;max-width:1250px;margin:auto}h1{font-size:22px;margin:0 0 7px}h2{font-size:16px;margin:0 0 12px}.sub{color:var(--muted);font-size:12px;line-height:1.9}.wrap{max-width:1250px;margin:auto;padding:0 12px 30px}.notice{border:1px solid #66522a;background:#332a17;color:#ffe4a8;padding:11px 13px;border-radius:12px;line-height:1.9;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}.metric .k{color:var(--muted);font-size:11px}.metric .v{font-size:21px;font-weight:750;margin-top:7px;direction:ltr;text-align:right}.metric .hint{font-size:10px;color:var(--muted);margin-top:5px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.btn,button{border:1px solid #344964;border-radius:10px;background:#1a2a40;color:var(--txt);padding:9px 13px;font:inherit;cursor:pointer}.btn.primary{background:#1b5b4b;border-color:#287c65}.btn:disabled{opacity:.5}.status{color:var(--muted);font-size:11px;line-height:1.8}.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tab{white-space:nowrap}.tab.active{background:#25466b;border-color:#4b79ac}.section{display:none}.section.active{display:block}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}th,td{padding:10px 9px;border-bottom:1px solid #223149;text-align:right;white-space:nowrap}th{color:#aebed3;background:#172438;position:sticky;top:0;z-index:1}tr:last-child td{border-bottom:0}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#23334a;font-size:10px}.pill.good{background:#123d34}.pill.bad{background:#482630}.pill.warn{background:#47391e}.empty{text-align:center;color:var(--muted);padding:25px}.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;background:#0d1726;color:var(--txt);border:1px solid #334760;border-radius:9px;padding:9px;font:inherit;direction:ltr}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.foot{color:var(--muted);font-size:11px;line-height:1.9;padding:14px 2px}.small{font-size:10px;color:var(--muted)}.score{font-weight:800;direction:ltr;display:inline-block}.tag{font-size:10px;color:var(--muted)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}h1{font-size:19px}}@media(max-width:390px){.metric .v{font-size:18px}.settings{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><h1>اسکنر هوشمند بازار و اقتصاد AI <span class="pill">نسخه ۵ آزمایشی</span></h1><div class="sub">پایش بازار، تحلیل چندمعیاره و معاملات فرضی با محاسبه هزینه‌ها · فقط بازار نقدی و خرید (Long)</div></header>
+<main class="wrap">
+<div class="notice"><b>هشدار مهم:</b> این نسخه فقط تحلیل و معامله فرضی انجام می‌دهد و به کیف پول یا حساب معاملاتی وصل نیست. امتیازها احتمال سود نیستند و هنوز باید با داده‌های واقعی ارزیابی شوند. برای پایش حد ضرر، صفحه باید باز و فعال بماند؛ هنگام بسته بودن Safari اجرای پیوسته تضمین نمی‌شود.</div>
+<div class="grid">
+ <div class="card metric"><div class="k">بازارهای دریافت‌شده</div><div class="v" id="mMarkets">—</div><div class="hint" id="mMarketHint">در انتظار داده</div></div>
+ <div class="card metric"><div class="k">سیگنال‌های واجد شرایط</div><div class="v" id="mSignals">—</div><div class="hint">امتیاز حداقل ۷۰ و عبور از فیلترها</div></div>
+ <div class="card metric"><div class="k">معاملات باز فرضی</div><div class="v" id="mOpen">۰</div><div class="hint">حداکثر طبق تنظیمات</div></div>
+ <div class="card metric"><div class="k">سود/زیان خالص بسته‌شده</div><div class="v" id="mPnl">۰٫۰۰ USDT</div><div class="hint">پس از کارمزد و لغزش فرضی</div></div>
+</div>
+<div class="toolbar"><button class="btn primary" id="refreshBtn">به‌روزرسانی اکنون</button><button class="btn" id="exportBtn">خروجی CSV معاملات</button><button class="btn" id="clearBtn">پاک‌کردن تاریخچه V5</button><span class="status" id="status">در حال آماده‌سازی…</span></div>
+<div class="tabs"><button class="tab active" data-tab="signals">سیگنال‌ها</button><button class="tab" data-tab="positions">معاملات فرضی</button><button class="tab" data-tab="history">تاریخچه و آمار</button><button class="tab" data-tab="forecast">پیش‌بینی و هشدار</button><button class="tab" data-tab="world">اقتصاد جهان و AI</button><button class="tab" data-tab="settings">تنظیمات</button><button class="tab" data-tab="about">روش کار</button></div>
+<section class="section active" id="signals"><div class="panel"><h2>بهترین فرصت‌های بازار</h2><div class="small">فقط بازارهایی که کندل بسته‌شده معتبر، نقدشوندگی و قیمت خرید/فروش قابل قبول دارند نمایش داده می‌شوند.</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>بازار</th><th>قیمت آخر</th><th>اسپرد</th><th>حجم ۲۴ساعته</th><th>RSI</th><th>نسبت حجم</th><th>فشار خرید</th><th>امتیاز</th><th>وضعیت</th></tr></thead><tbody id="signalRows"><tr><td colspan="9" class="empty">در انتظار دریافت داده…</td></tr></tbody></table></div></div></section>
+<section class="section" id="positions"><div class="panel"><h2>معاملات فرضی باز</h2><div class="tablewrap"><table><thead><tr><th>بازار</th><th>زمان ورود</th><th>قیمت ورود</th><th>قیمت خروج فعلی</th><th>مبلغ USDT</th><th>سود/زیان خالص</th><th>حد ضرر</th><th>حد سود</th><th>عملیات</th></tr></thead><tbody id="openRows"><tr><td colspan="9" class="empty">هنوز معامله‌ای باز نیست.</td></tr></tbody></table></div></div></section>
+<section class="section" id="history"><div class="grid" style="margin-top:0"><div class="card metric"><div class="k">معاملات بسته‌شده</div><div class="v" id="hCount">۰</div></div><div class="card metric"><div class="k">درصد معاملات مثبت</div><div class="v" id="hWin">—</div></div><div class="card metric"><div class="k">میانگین سود/زیان</div><div class="v" id="hAvg">—</div></div><div class="card metric"><div class="k">بیشترین افت از اوج سود خالص تجمعی</div><div class="v" id="hDd">—</div></div></div><div class="panel"><h2>آخرین معاملات بسته‌شده</h2><div class="small" style="margin-bottom:10px">شاخص افت این بخش، افت از اوج سود خالص تحقق‌یافته تجمعی معاملات بسته‌شده است؛ افت سرمایهٔ کل حساب یا افت شناور معاملات باز نیست. چون سرمایهٔ مشترک و تخصیص هم‌زمان بین معاملات هنوز شبیه‌سازی نمی‌شود، این عدد را نباید drawdown واقعی سبد تلقی کرد.</div><div class="tablewrap"><table><thead><tr><th>بازار</th><th>ورود</th><th>خروج</th><th>مدت</th><th>سود خالص</th><th>دلیل خروج</th></tr></thead><tbody id="historyRows"><tr><td colspan="6" class="empty">تاریخچه‌ای وجود ندارد.</td></tr></tbody></table></div></div></section>
+<section class="section" id="forecast"><div class="panel"><h2>جهت احتمالی بازار و هشدار زودهنگام</h2><div class="notice">این خروجی امتیاز جهت‌گیری آزمایشی است، نه احتمال آماری و نه تضمین پیش‌بینی. تا زمان آزمون تاریخی و کالیبراسیون، درصد موفقیت اعلام نمی‌شود.</div><div class="grid"><div class="card metric"><div class="k">بازار دارای داده معتبر</div><div class="v" id="v5Coverage">—</div></div><div class="card metric"><div class="k">هشدارهای صعودی آزمایشی</div><div class="v" id="v5Bull">—</div></div><div class="card metric"><div class="k">هشدارهای نزولی آزمایشی</div><div class="v" id="v5Bear">—</div></div><div class="card metric"><div class="k">پیش‌بینی‌های ثبت‌شده</div><div class="v" id="v5ForecastCount">۰</div></div><div class="card metric"><div class="k">هشدارهای ریسک فروش</div><div class="v" id="v5RiskCount">—</div></div></div><div class="tablewrap"><table><thead><tr><th>بازار</th><th>قیمت</th><th>جهت ۱۵دقیقه</th><th>امتیاز جهت</th><th>RSI</th><th>فشار سفارش</th><th>تغییر عمق سفارش</th><th>هشدار ریسک</th><th>توضیح تحلیل</th></tr></thead><tbody id="v5ForecastRows"><tr><td colspan="9" class="empty">در انتظار داده معتبر…</td></tr></tbody></table></div><div class="small" id="v5ForecastStats" style="margin-top:10px">ارزیابی فقط با قیمت تازه نزدیک افق ۱۵ دقیقه انجام می‌شود؛ اگر صفحه دیر برگردد، آن snapshot کهنه/ازدست‌رفته ثبت می‌شود و در دقت وارد نمی‌شود.</div><div class="card" style="margin-top:12px"><b>آزمون تاریخی کندل‌محور (آزمایشی و جدا از مدل کامل)</b><div class="small" style="margin:6px 0">این آزمون فقط از کندل‌های بسته‌شده و اطلاعات در دسترس همان لحظه استفاده می‌کند؛ دفتر سفارش و اخبار تاریخی در دسترس نیستند، بنابراین نتیجه عملکرد مدل کامل V5 محسوب نمی‌شود. ورود در بازشدن کندل بعدی و خروج با حد ضرر، حد سود یا حداکثر زمان نگهداری تنظیم‌شده شبیه‌سازی می‌شود؛ اگر حد ضرر و سود در یک کندل هر دو لمس شوند، حد ضرر مقدم فرض می‌شود. کارمزد و لغزش تنظیمات لحاظ می‌شود. شاخص‌های گزارش شامل عملکرد هر معامله و تفکیک توسعه/آزمون است؛ چون سرمایه مشترک و معاملات هم‌زمان به‌طور کامل شبیه‌سازی نمی‌شوند، بازده کل حساب و افت سرمایه گزارش نمی‌شود.</div><div class="toolbar"><button class="btn" id="v5RunBacktest">اجرای آزمون روی کندل‌های دریافت‌شده</button><span class="status" id="v5BacktestStatus">هنوز آزمونی اجرا نشده است.</span></div><div id="v5BacktestResult" class="small">برای شروع آزمون، ابتدا داده کندل بازارها را دریافت کنید.</div></div><div class="toolbar"><button class="btn" id="v5SaveForecast">ثبت snapshot پیش‌بینی‌ها</button><button class="btn" id="v5ExportForecast">خروجی CSV پیش‌بینی‌ها</button><span class="status" id="v5ForecastStatus">ثبت پیش‌بینی به معنی اثبات دقت نیست.</span></div></div></section>
+<section class="section" id="world"><div class="panel"><h2>رصد اقتصاد جهانی، بازارهای مالی و اقتصاد هوش مصنوعی</h2><div class="notice">اتصال داده‌های عمومی بازار رمزارز جهانی و خبرهای عمومی از GDELT اضافه شده است. این منابع جایگزین دادهٔ معاملاتی نوبیتکس نیستند. نرخ سیاستی و تورم منطقه یورو از ECB و تورم سالانه آمریکا از بانک جهانی دریافت می‌شوند؛ شاخص سهام و دادهٔ بنیادی شرکت‌های AI هنوز خوراک مستقل ندارند. API رسمی FRED برای هر درخواست کلید API می‌خواهد؛ کلید شخصی نباید داخل فایل عمومی GitHub قرار گیرد. نرخ‌ها و تورم داده‌های کم‌تناوب‌اند، نه سیگنال لحظه‌ای.</div><div class="grid"><div class="card"><b>بازارهای جهانی</b><p class="small">شاخص‌ها، نرخ بهره، تورم، ارزها و سهام: منبع داده خارجی هنوز متصل نیست.</p></div><div class="card"><b>ژئوپلیتیک و سیاست پولی</b><p class="small">تحریم، جنگ، انتخابات، بانک‌های مرکزی و ریسک‌های کلان: نیازمند خوراک خبری معتبر و زمان‌دار.</p></div><div class="card"><b>زیرساخت و اقتصاد AI</b><p class="small">فهرست شرکت‌های رصدی: NVIDIA (NVDA)، AMD، TSMC (TSM)، Broadcom (AVGO)، Microsoft (MSFT)، Alphabet (GOOGL)، Amazon (AMZN) و Meta (META). قیمت و ارزش‌گذاری سهام هنوز به خوراک مجاز و قابل نمایش متصل نیست؛ بنابراین در این نسخه فقط فهرست رصد است و عدد قیمت نمایش داده نمی‌شود.</p></div><div class="card"><b>AI و رمزارز</b><p class="small">TAO، RENDER، FET، VIRTUAL، NEAR، AKT، ICP، GRT، FIL، AR، GLM، IO، AIOZ و WLD در فهرست موضوعی رصد هستند؛ فقط بازارهای پیدا شده در آمار واقعی نوبیتکس قیمت‌گذاری می‌شوند.</p></div></div><div class="panel" style="margin:12px 0"><h2>رادار ارزهای هوش مصنوعی و پروژه‌های نوظهور</h2><p class="small">فهرست زیر با نمادهای بازار فعال نوبیتکس تطبیق داده می‌شود. فقط دارایی پیدا‌شده در نوبیتکس قیمت واقعی می‌گیرد. امتیاز ۰ تا ۱۰۰ همان امتیاز فیلتر فنی اسکنر است، نه امتیاز بنیادی یا احتمال سود. امتیاز دیده‌بانی فرصت نیز ترکیبی آزمایشی از روند، حجم، دفتر سفارش و جریمه ریسک است و سیگنال خرید یا احتمال موفقیت نیست. ناهنجاری حجم فقط هشدار معاملاتی است و اثبات ورود سرمایه نیست. دارایی‌های فاقد داده کافی رتبه‌بندی نمی‌شوند.</p><div class="grid"><div class="card metric"><div class="k">دارایی‌های AI پیدا شده در نوبیتکس</div><div class="v" id="aiFound">۰</div></div><div class="card metric"><div class="k">دارایی‌های AI با داده تحلیلی</div><div class="v" id="aiReady">۰</div></div><div class="card metric"><div class="k">بازارهای با پوشش کندل ناقص/کوتاه</div><div class="v" id="newMarketCount">۰</div></div><div class="card metric"><div class="k">بازارهای دارای پوشش کندل</div><div class="v" id="newCoverageCount">۰</div></div><div class="card metric"><div class="k">جهت صعودی آزمایشی در AI</div><div class="v" id="aiBullCount">۰</div></div><div class="card metric"><div class="k">دارایی‌های AI با ریسک بالا</div><div class="v" id="aiHighRiskCount">۰</div></div></div><h3 style="font-size:14px">رمزارزهای مرتبط با AI</h3><div class="tablewrap"><table><thead><tr><th>دارایی</th><th>حوزه</th><th>وضعیت نوبیتکس</th><th>قیمت</th><th>حجم ۲۴ساعت USDT</th><th>عمق ۵ سطح دفتر سفارش</th><th>کیفیت داده و نقدشوندگی</th><th>امتیاز فیلتر اصلی از ۱۰۰</th><th>امتیاز دیده‌بانی فرصت (آزمایشی)</th><th>جهت آزمایشی</th><th>ناهنجاری حجم/تله</th><th>ریسک</th><th>توضیح</th></tr></thead><tbody id="aiRadarRows"><tr><td colspan="13" class="empty">در انتظار داده بازار…</td></tr></tbody></table></div><h3 style="font-size:14px;margin-top:16px">دارایی‌های رصدی که در بازار فعال نوبیتکس پیدا نشدند</h3><div class="small">این‌ها فقط موارد فهرست دیده‌بانی‌اند؛ قیمت، نقدشوندگی یا قابلیت معامله در نوبیتکس برایشان فرض نشده است.</div><div class="tablewrap"><table><thead><tr><th>نمادهای مورد جست‌وجو</th><th>پروژه</th><th>حوزه</th><th>وضعیت</th></tr></thead><tbody id="aiNotListedRows"><tr><td colspan="4" class="empty">در انتظار تطبیق با بازارها…</td></tr></tbody></table></div><h3 style="font-size:14px;margin-top:16px">روند تاریخی رصد ارزهای AI و بازارهای نوظهور</h3><p class="small">این بخش فقط تغییرات ثبت‌شده از زمان باز بودن اسکنر در همین مرورگر را مقایسه می‌کند؛ «رشد حجم» یا «تغییر عمق قابل مشاهده» اثبات ورود سرمایه نیست. برای مقایسهٔ یک‌ساعته حداقل دو مشاهده با فاصلهٔ زمانی کافی و برای مقایسهٔ ۲۴ساعته سابقهٔ کامل لازم است.</p><div class="tablewrap"><table><thead><tr><th>دارایی/بازار</th><th>مدت رصد</th><th>تغییر قیمت</th><th>تغییر حجم ۲۴ساعت</th><th>تغییر عمق ۵ سطح</th><th>کیفیت مشاهده</th></tr></thead><tbody id="v5AIHistoryRows"><tr><td colspan="6" class="empty">در حال جمع‌آوری مشاهدات زمانی؛ این جدول پس از چند نوبت به‌روزرسانی پر می‌شود.</td></tr></tbody></table></div><h3 style="font-size:14px;margin-top:16px">بازارهای کم‌سابقه یا دارای پوشش تاریخی ناقص</h3><p class="small">این فهرست فقط نامزدهای دارای تاریخچهٔ دریافتی کوتاه یا ناقص را نشان می‌دهد؛ چون API در این نسخه پنجرهٔ درخواستی ۳۰روزه دارد اما ممکن است داده کمتری برگرداند، تاریخ واقعی لیست‌شدن قابل اثبات نیست. بازارهای با کمتر از ۴۰ کندل برای تحلیل فنی واجد شرایط نیستند.</p><div class="tablewrap"><table><thead><tr><th>بازار</th><th>اولین کندل موجود</th><th>تعداد کندل</th><th>حجم ۲۴ساعت USDT</th><th>وضعیت</th></tr></thead><tbody id="newMarketRows"><tr><td colspan="5" class="empty">هنوز داده کندل کافی دریافت نشده است.</td></tr></tbody></table></div><h3 style="font-size:14px;margin-top:16px">بازارهایی که پس از شروع رصد در فهرست نوبیتکس ظاهر شده‌اند</h3><p class="small">زمان زیر «اولین مشاهده در این مرورگر» است، نه تاریخ رسمی لیست‌شدن. این ردیاب از زمان اولین اجرای V5 به بعد کار می‌کند و بازارهای موجود در اجرای اول را جدید فرض نمی‌کند.</p><div class="tablewrap"><table><thead><tr><th>بازار</th><th>اولین مشاهده</th><th>قیمت فعلی</th><th>حجم ۲۴ساعت USDT</th><th>تعداد کندل ذخیره‌شده</th><th>وضعیت</th></tr></thead><tbody id="v5NewSeenRows"><tr><td colspan="6" class="empty">در انتظار رصد تغییرات فهرست بازار…</td></tr></tbody></table></div></div><h2>ثبت دستی رویداد یا خبر برای ارزیابی اثر بازار</h2><div class="settings"><div class="field"><label for="v5NewsTitle">عنوان رویداد</label><input id="v5NewsTitle" type="text" placeholder="مثلاً اعلام نرخ بهره"></div><div class="field"><label for="v5NewsSource">منبع / لینک کوتاه</label><input id="v5NewsSource" type="text" placeholder="نام منبع یا URL"></div><div class="field"><label for="v5NewsImpact">اثر اولیه</label><select id="v5NewsImpact"><option value="risk">ریسک / نامشخص</option><option value="positive">مثبت</option><option value="negative">منفی</option><option value="neutral">خنثی</option></select></div><div class="field"><label for="v5NewsAsset">دارایی / حوزه</label><input id="v5NewsAsset" type="text" placeholder="BTC، AI، سهام، نرخ بهره"></div></div><div class="toolbar"><button class="btn primary" id="v5AddNews">ثبت رویداد</button><span class="status" id="v5NewsStatus">رویدادها فقط یادداشت پژوهشی‌اند و به‌تنهایی سیگنال خرید/فروش نمی‌سازند.</span></div><div id="v5NewsList" class="small">هنوز رویدادی ثبت نشده است.</div><div class="panel" id="worldExternalPanel" style="margin-top:12px"><h2>داده زنده جهانی و خبرهای اقتصاد AI</h2><div class="toolbar"><button class="btn primary" id="v5FetchWorld">دریافت تازه اخبار و بازار جهانی</button><span class="status" id="v5WorldStatus">هنوز دریافت نشده است؛ دریافت با درخواست دستی انجام می‌شود.</span></div><div id="v5WorldSourceStatus" class="small" style="margin:8px 0 12px;line-height:2">وضعیت جداگانه منابع: هنوز آزمایشی انجام نشده است. در صورت خطا، داده قبلی ممکن است روی صفحه بماند و باید زمان آخرین دریافت موفق را بررسی کرد.</div><div class="grid"><div class="card metric"><div class="k">ارزش کل بازار رمزارز جهانی</div><div class="v" id="v5GlobalCap">—</div><div class="hint" id="v5GlobalCapChange">CoinGecko · USD</div></div><div class="card metric"><div class="k">حجم جهانی ۲۴ساعته رمزارز</div><div class="v" id="v5GlobalVolume">—</div><div class="hint">CoinGecko · USD</div></div><div class="card metric"><div class="k">دامیننس بیت‌کوین</div><div class="v" id="v5BtcDominance">—</div><div class="hint">سهم از ارزش کل بازار</div></div><div class="card metric"><div class="k">تغییر ارزش کل بازار در ۲۴ ساعت</div><div class="v" id="v5GlobalChange">—</div><div class="hint">تغییر گزارش‌شده توسط منبع</div></div></div><h3 style="font-size:14px;margin-top:14px">شاخص‌های اقتصاد کلان رسمی</h3><div class="small">داده‌های بانک مرکزی اروپا (ECB) شامل نرخ سیاستی، تورم سالانه منطقه یورو و نرخ مرجع EUR/USD است. تورم آمریکا از بانک جهانی و با تناوب سالانه گزارش می‌شود؛ این ارقام ممکن است با تأخیر منتشر شوند و شاخص لحظه‌ای بازار نیستند.</div><div class="grid"><div class="card metric"><div class="k">نرخ اصلی تأمین مالی ECB</div><div class="v" id="v5EcbRate">—</div><div class="hint" id="v5EcbRateDate">ECB · تاریخ مشاهده نامشخص</div></div><div class="card metric"><div class="k">تورم سالانه منطقه یورو (HICP)</div><div class="v" id="v5EcbInflation">—</div><div class="hint" id="v5EcbInflationDate">ECB · ماه مرجع نامشخص</div></div><div class="card metric"><div class="k">نرخ مرجع دلار به یورو</div><div class="v" id="v5EurUsd">—</div><div class="hint" id="v5EurUsdDate">ECB · روز کاری مرجع</div></div><div class="card metric"><div class="k">تورم سالانه آمریکا (CPI)</div><div class="v" id="v5UsInflation">—</div><div class="hint" id="v5UsInflationDate">World Bank · سال مرجع نامشخص</div></div></div><div class="small" id="v5MacroStatus">شاخص‌های کلان هنوز دریافت نشده‌اند.</div><h3 style="font-size:14px">خبرهای جهانی مرتبط با رمزارز، هوش مصنوعی و اقتصاد</h3><div class="small" id="v5NewsFeedMeta">خبرها از GDELT دریافت می‌شوند؛ تکرار خبرها حذف و زمان مشاهده منبع نگهداری می‌شود. خبر به‌تنهایی سیگنال خرید یا فروش نیست.</div><div id="v5NewsFeed" class="small" style="margin-top:8px">برای دریافت خبر، دکمه بالا را بزنید.</div><div class="small" style="margin-top:10px">منابع: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">مستندات CoinGecko</a> · <a href="https://www.gdeltproject.org/data.html" target="_blank" rel="noopener">پروژه GDELT</a> · <a href="https://data.ecb.europa.eu/help/getting-data-web-services-sdmx-0" target="_blank" rel="noopener">API بانک مرکزی اروپا</a> · <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api" target="_blank" rel="noopener">API بانک جهانی</a>. ممکن است محدودیت درخواست، قطعی منبع یا محدودیت شبکه مرورگر باعث ناموفق‌شدن دریافت شود.</div></div><div class="panel" style="margin-top:12px"><h2>آزمون سازگاری مرورگر و ذخیره‌سازی</h2><div class="small">این بررسی از داخل همین صفحه اجرا می‌شود و جای آزمایش واقعی روی دستگاه iPhone/Safari را نمی‌گیرد.</div><div class="toolbar"><button class="btn" id="v5RunDiagnostics">اجرای بررسی مرورگر</button><span class="status" id="v5DiagStatus">هنوز اجرا نشده است.</span></div><div id="v5DiagResults" class="small">نتیجهٔ سازگاری، ذخیره محلی، درخواست شبکه و وضعیت صفحه اینجا نمایش داده می‌شود.</div></div></div></section>
+<section class="section" id="settings"><div class="panel"><h2>تنظیمات مدیریت ریسک</h2><div class="settings">
+<div class="field"><label for="capital">مبلغ هر معامله (USDT)</label><input id="capital" type="number" min="5" max="10000" step="1"></div>
+<div class="field"><label for="fee">کارمزد هر طرف (%)</label><input id="fee" type="number" min="0" max="2" step="0.01"></div>
+<div class="field"><label for="slippage">لغزش فرضی هر طرف (%)</label><input id="slippage" type="number" min="0" max="2" step="0.01"></div>
+<div class="field"><label for="maxPositions">حداکثر معاملات باز</label><input id="maxPositions" type="number" min="1" max="10" step="1"></div>
+<div class="field"><label for="stopLoss">حد ضرر (%)</label><input id="stopLoss" type="number" min="0.2" max="20" step="0.1"></div>
+<div class="field"><label for="takeProfit">حد سود (%)</label><input id="takeProfit" type="number" min="0.2" max="50" step="0.1"></div>
+<div class="field"><label for="maxHold">حداکثر زمان نگهداری (دقیقه)</label><input id="maxHold" type="number" min="15" max="10080" step="15"></div>
+<div class="field"><label for="minVolume">حداقل حجم ۲۴ساعته (USDT)</label><input id="minVolume" type="number" min="0" max="100000000" step="1000"></div>
+<div class="field"><label for="maxSpread">حداکثر اسپرد (%)</label><input id="maxSpread" type="number" min="0.01" max="5" step="0.01"></div>
+<div class="field"><label for="minScore">حداقل امتیاز سیگنال</label><input id="minScore" type="number" min="50" max="95" step="1"></div>
+<div class="field" style="grid-column:1/-1"><label><input id="paperAuto" type="checkbox" style="width:auto;direction:rtl"> بازکردن خودکار معاملات فرضی از روی سیگنال‌ها (به‌صورت پیش‌فرض خاموش)</label></div></div><div class="toolbar"><button class="btn primary" id="saveSettings">ذخیره تنظیمات</button><span class="status" id="settingsMsg"></span></div><div class="small">سرمایه هر معامله سقف تخصیص هر موقعیت است؛ سقف کل سرمایهٔ فرضی برابر سرمایه هر معامله × حداکثر معاملات باز است. موتور معاملات فرضی، سرمایهٔ رزروشدهٔ موقعیت‌های باز را از سقف کل کم می‌کند و اجازه تخصیص بیش از آن را نمی‌دهد. این حساب آزمایشی به کیف پول یا حساب واقعی متصل نیست. مقادیر اولیه صرفاً نقطه شروع آزمایش‌اند و بهینه یا سودده بودن آن‌ها اثبات نشده است؛ کارمزد واقعی حساب ممکن است متفاوت باشد.</div></div></section>
+<section class="section" id="about"><div class="panel"><h2>موتورهای نسخه ۵</h2><p>۱) دریافت آمار بازار و اردربوک یکپارچه. ۲) تحلیل کندل‌های بسته‌شده ۱۵ دقیقه‌ای و روند یک‌ساعته، RSI، ATR و حجم. ۳) امتیازدهی ترکیبی با فیلترهای سخت. ۴) شبیه‌سازی خرید با بهترین فروشنده (Ask) و خروج با بهترین خریدار (Bid)، همراه کارمزد و لغزش. ۵) ثبت معاملات، حد ضرر، حد سود و آمار عملکرد.</p><p>امتیاز ۷۰ به معنی احتمال ۷۰٪ موفقیت نیست؛ فقط امتیاز رتبه‌بندی داخلی است. آستانه‌ها باید با آزمون خارج از نمونه تنظیم شوند.</p><p>کندل‌های تاریخی OHLC برای بازسازی دقیق اسپرد و عمق اردربوک گذشته کافی نیستند؛ بنابراین این نسخه هنوز بک‌تست اجرای دقیق سفارش ندارد. همچنین اگر صفحه بسته باشد، نمی‌تواند حد ضرر را در لحظه اجرا کند.</p><p>اطلاعات نسخه ۵ در حافظه محلی همین مرورگر و با کلید مستقل ذخیره می‌شود. پاک‌کردن داده‌های Safari ممکن است تاریخچه محلی را حذف کند.</p><p class="small">منبع داده: API عمومی نوبیتکس. این برنامه هیچ کلید API، رمز عبور یا دسترسی معاملاتی درخواست نمی‌کند.</p></div></section>
+<div class="foot">نسخه ۵ مستقل · داده‌ها از API عمومی نوبیتکس · معاملات صرفاً فرضی · برای استفاده آزمایشی، نه توصیه سرمایه‌گذاری.</div>
+</main>
+<script>
+'use strict';
+const API='https://apiv2.nobitex.ir';
+const STORE='nobitex_v5_state_1';
+const STATS_INTERVAL=30000, BOOK_INTERVAL=15000, CANDLE_INTERVAL=300000, MAX_CANDLE_MARKETS=24, MIN_CANDLES=40;
+const DEFAULTS={capital:20,fee:.20,slippage:.05,maxPositions:3,stopLoss:1.5,takeProfit:3,maxHold:240,minVolume:20000,maxSpread:.50,minScore:70};
+let cfg={...DEFAULTS}, markets=[], analyses=[], orderbooks={}, candles={}, trades=[], busy=false, lastStats=0,lastBook=0,lastCandle=0,lastGood=0,errors=[];
+let v5Forecasts=[],v5News=[],v5Rotation=0,v5LastForecast=0,paperAuto=false,v5BookHistory={},v5MarketBaseline=null,v5NewMarketWatch={},v5AIHistory={};
+let v5WorldArticles=[],v5WorldFetchedAt=0,v5WorldErrors=[],v5WorldBusy=false;
+let v5WorldSourceState={coingecko:{ok:false,at:0,detail:'هنوز دریافت نشده'},gdelt:{ok:false,at:0,detail:'هنوز دریافت نشده'},ecb:{ok:false,at:0,detail:'هنوز دریافت نشده'},worldbank:{ok:false,at:0,detail:'هنوز دریافت نشده'}};
+let v5MacroFetchedAt=0;
+function v5SetWorldSource(key,ok,detail){v5WorldSourceState[key]={ok,at:ok?Date.now():(v5WorldSourceState[key]?.at||0),detail:String(detail||'')};const box=$('v5WorldSourceStatus');if(!box)return;const labels={coingecko:'بازار جهانی CoinGecko',gdelt:'خبرها GDELT',ecb:'شاخص‌های ECB',worldbank:'تورم آمریکا World Bank'};box.innerHTML=Object.entries(v5WorldSourceState).map(([k,v])=>`<div class="${v.ok?'good':'warn'}">${v.ok?'✓':'!'} ${labels[k]}: ${esc(v.detail)}${v.at?' · آخرین موفقیت: '+esc(new Date(v.at).toLocaleString('fa-IR')):' · هنوز دریافت موفق نداشته'}</div>`).join('')+'<div class="small">در صورت خطای دریافت، اعداد باقی‌مانده از دریافت قبلی ممکن است هنوز دیده شوند؛ زمان آخرین موفقیت بالا ملاک تازگی است.</div>'; }
+const $=id=>document.getElementById(id);
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const fa=(v)=>Number(v||0).toLocaleString('fa-IR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(s,kind='muted'){ $('status').innerHTML=`<span class="${kind}">${esc(s)}</span>`; }
+function save(){try{localStorage.setItem(STORE,JSON.stringify({version:2,settings:cfg,trades:trades.slice(-1000),forecasts:v5Forecasts.slice(-3000),news:v5News.slice(-200),paperAuto,v5LastForecast,bookHistory:v5BookHistory,marketBaseline:v5MarketBaseline,newMarketWatch:v5NewMarketWatch,aiHistory:v5AIHistory}));}catch(e){setStatus('ذخیره محلی ناموفق بود؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.','warn');}}
+function loadSaved(){try{const x=JSON.parse(localStorage.getItem(STORE)||'null');if(x&&(x.version===1||x.version===2)){cfg={...DEFAULTS,...(x.settings||{})};v5Forecasts=Array.isArray(x.forecasts)?x.forecasts:[];v5News=Array.isArray(x.news)?x.news:[];paperAuto=x.paperAuto===true;v5LastForecast=Number(x.v5LastForecast)||0;v5BookHistory=x.bookHistory&&typeof x.bookHistory==='object'?x.bookHistory:{};v5MarketBaseline=Array.isArray(x.marketBaseline)?x.marketBaseline:null;v5NewMarketWatch=x.newMarketWatch&&typeof x.newMarketWatch==='object'?x.newMarketWatch:{};v5AIHistory=x.aiHistory&&typeof x.aiHistory==='object'?x.aiHistory:{};trades=Array.isArray(x.trades)?x.trades.filter(t=>t&&typeof t==='object'&&typeof t.id==='string'&&typeof t.symbol==='string'&&Number.isFinite(Number(t.entryPrice))):[];}}catch(e){cfg={...DEFAULTS};trades=[];}}
+function validateCfg(c){const ranges={capital:[5,10000],fee:[0,2],slippage:[0,2],maxPositions:[1,10],stopLoss:[.2,20],takeProfit:[.2,50],maxHold:[15,10080],minVolume:[0,1e8],maxSpread:[.01,5],minScore:[50,95]};for(const [k,[a,b]] of Object.entries(ranges)){if(!Number.isFinite(Number(c[k]))||Number(c[k])<a||Number(c[k])>b)return false;}return Number.isInteger(Number(c.maxPositions))&&Number.isInteger(Number(c.maxHold));}
+async function getJSON(url,timeout=12000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
+async function getText(url,timeout=15000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{signal:controller.signal,cache:'no-store',headers:{'Accept':'text/csv,text/plain,*/*'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text();}finally{clearTimeout(timer);}}
+function v5ParseCsvLine(line){const out=[];let cur='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&quoted&&line[i+1]==='"'){cur+='"';i++;}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){out.push(cur);cur='';}else cur+=c;}out.push(cur);return out;}
+async function v5FetchEcbSeries(flow,key){const u='https://data-api.ecb.europa.eu/service/data/'+encodeURIComponent(flow)+'/'+encodeURIComponent(key)+'?format=csvdata&lastNObservations=1';const raw=await getText(u,15000);const lines=raw.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)throw new Error('ECB CSV خالی است');const h=v5ParseCsvLine(lines[0]).map(x=>x.replace(/^\uFEFF/,''));const row=v5ParseCsvLine(lines[lines.length-1]);const vi=h.indexOf('OBS_VALUE'),ti=h.indexOf('TIME_PERIOD');const value=vi>=0?Number(row[vi]):NaN;const period=ti>=0?row[ti]:'';if(!Number.isFinite(value))throw new Error('مقدار ECB قابل خواندن نیست');return {value,period};}
+function v5SetMacro(id,dateId,item,suffix,decimals=2){const el=$(id),dt=$(dateId);if(el)el.textContent=item?(item.value.toFixed(decimals)+suffix):'—';if(dt)dt.textContent=item&&item.period?'دوره مرجع: '+item.period:'تاریخ مشاهده نامشخص';}
+function parseMarketKey(key){const [base,quote]=key.split('-');if(!base||!quote)return null;return {base,quote,symbol:base.toUpperCase()+(quote==='rls'?'IRT':quote.toUpperCase())};}
+function volUsdt(s,quote,usdtRls){const v=num(s.volumeDst);if(quote==='usdt')return v;if(quote==='rls'&&usdtRls>0)return v/usdtRls;return 0;}
+async function fetchStats(){const d=await getJSON(API+'/market/stats');if(d.status!=='ok'||!d.stats)throw new Error('پاسخ آمار بازار معتبر نیست');const usdtRls=num(d.stats['usdt-rls']?.latest)||num(d.stats['usdt-rls']?.mark);const out=[];for(const [key,s] of Object.entries(d.stats)){if(key==='global'||!s||s.isClosed)continue;const p=parseMarketKey(key);if(!p)continue;const last=num(s.latest||s.last||s.mark),ask=num(s.bestSell),bid=num(s.bestBuy);if(!(last>0&&ask>0&&bid>0&&ask>=bid))continue;const mid=(ask+bid)/2;out.push({...p,key,last,ask,bid,spreadPct:(ask-bid)/mid*100,volumeUsdt:volUsdt(s,p.quote,usdtRls),change:num(s.dayChange),updated:Date.now()});}return out;}
+async function fetchBooks(){const d=await getJSON(API+'/v3/orderbook/all');if(d.status!=='ok')throw new Error('دریافت اردربوک ناموفق');const now=Date.now(),out={};for(const [key,b] of Object.entries(d)){if(key==='status'||!b||!Array.isArray(b.asks)||!Array.isArray(b.bids))continue;const asks=b.asks.map(x=>[num(x[0]),num(x[1])]).filter(x=>x[0]>0&&x[1]>0).sort((a,b)=>a[0]-b[0]);const bids=b.bids.map(x=>[num(x[0]),num(x[1])]).filter(x=>x[0]>0&&x[1]>0).sort((a,b)=>b[0]-a[0]);if(!asks.length||!bids.length)continue;let stamp=num(b.lastUpdate);if(stamp>0&&stamp<1e12)stamp*=1000;out[key]={asks,bids,stamp:stamp||now,received:now};}return out;}
+async function fetchCandle(symbol){const to=Math.floor(Date.now()/1000),from=to-60*60*24*30;const u=API+'/market/udf/history?symbol='+encodeURIComponent(symbol)+'&resolution=15&from='+from+'&to='+to;const d=await getJSON(u,15000);if(d.s!=='ok'||!Array.isArray(d.t)||!Array.isArray(d.c))return null;const n=Math.min(d.t.length,d.c.length,d.o?.length||0,d.h?.length||0,d.l?.length||0,d.v?.length||0);if(n<1)return null;const a=[];for(let i=0;i<n;i++){const t=num(d.t[i]),o=num(d.o[i]),h=num(d.h[i]),l=num(d.l[i]),c=num(d.c[i]),v=num(d.v[i]);if(t>0&&o>0&&h>0&&l>0&&c>0&&v>=0&&h>=Math.max(o,c,l)&&l<=Math.min(o,c,h))a.push({t,o,h,l,c,v});}a.sort((x,y)=>x.t-y.t);const unique=[];for(const x of a){if(unique.length&&unique[unique.length-1].t===x.t)unique[unique.length-1]=x;else unique.push(x);}const cutoff=Math.floor(Date.now()/1000/900)*900;return unique.filter(x=>x.t+900<=cutoff);}
+function ema(a,p){if(a.length<p)return null;const k=2/(p+1);let e=a.slice(0,p).reduce((s,x)=>s+x,0)/p;for(let i=p;i<a.length;i++)e=a[i]*k+e*(1-k);return e;}
+function rsi(a,p=14){if(a.length<=p)return null;let up=0,dn=0;for(let i=a.length-p;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)up+=d;else dn-=d;}if(dn===0)return 100;const rs=(up/p)/(dn/p);return 100-100/(1+rs);}
+function atr(cs,p=14){if(cs.length<=p)return null;let sum=0;for(let i=cs.length-p;i<cs.length;i++){const x=cs[i],prev=cs[i-1];sum+=Math.max(x.h-x.l,Math.abs(x.h-prev.c),Math.abs(x.l-prev.c));}return sum/p;}
+function metrics(cs){
+ if(!cs||cs.length<MIN_CANDLES)return null;
+ const close=cs.map(x=>x.c),vol=cs.map(x=>x.v),last=cs[cs.length-1],prev=cs[cs.length-2];
+ const e9=ema(close.slice(-60),9),e21=ema(close.slice(-60),21),e50=ema(close.slice(-100),50);
+ const e9prev=ema(close.slice(-61,-1),9),e21prev=ema(close.slice(-61,-1),21);
+ const med=[...vol.slice(-21,-1)].sort((a,b)=>a-b),median=med.length?med[Math.floor(med.length/2)]:0;
+ const vr=median>0?last.v/median:0,a=atr(cs),r=rsi(close),change15=(last.c/prev.c-1)*100;
+ const trend=e9&&e21?(e9/e21-1)*100:0;
+ const h1=cs.slice(-4).reduce((s,x)=>s+x.c,0)/4,h1prev=cs.slice(-8,-4).reduce((s,x)=>s+x.c,0)/4;
+ const trend1h=h1prev>0?(h1/h1prev-1)*100:0,atrPct=a/last.c*100;
+ const prior=cs.slice(-21,-1),rangeHigh=prior.length?Math.max(...prior.map(x=>x.h)):null,rangeLow=prior.length?Math.min(...prior.map(x=>x.l)):null;
+ const rangePosition=rangeHigh>rangeLow?(last.c-rangeLow)/(rangeHigh-rangeLow):0.5;
+ const breakoutUp=rangeHigh!==null&&last.c>rangeHigh,breakoutDown=rangeLow!==null&&last.c<rangeLow;
+ const candleRange=Math.max(0,last.h-last.l),upperWickPct=candleRange>0?(last.h-Math.max(last.o,last.c))/candleRange*100:0,lowerWickPct=candleRange>0?(Math.min(last.o,last.c)-last.l)/candleRange*100:0;
+ const failedBreakoutUp=rangeHigh!==null&&last.h>rangeHigh&&last.c<=rangeHigh&&upperWickPct>=45;
+ const failedBreakoutDown=rangeLow!==null&&last.l<rangeLow&&last.c>=rangeLow&&lowerWickPct>=45;
+ const ema9Slope=e9prev>0?(e9/e9prev-1)*100:0,ema21Slope=e21prev>0?(e21/e21prev-1)*100:0;
+ const candleBody=last.c>0?(last.c-last.o)/last.c*100:0,candleAge=Date.now()-((last.t+900)*1000);
+ return {lastClose:last.c,trend,trend1h,ema9:e9,ema21:e21,ema50:e50,ema9Slope,ema21Slope,rsi:r,volumeRatio:vr,atrPct,change15,age:candleAge,lastTime:last.t,high:last.h,low:last.l,rangeHigh,rangeLow,rangePosition,breakoutUp,breakoutDown,failedBreakoutUp,failedBreakoutDown,upperWickPct,lowerWickPct,candleBody};
+}
+function bookMetrics(book,market){if(!book)return null;const age=Date.now()-book.stamp;if(age<0||age>60000)return null;const bid=book.bids[0]?.[0],ask=book.asks[0]?.[0];if(!(bid>0&&ask>=bid))return null;const spread=(ask-bid)/((ask+bid)/2)*100;let bv=0,av=0;for(const [p,q] of book.bids.slice(0,5))bv+=p*q;for(const [p,q] of book.asks.slice(0,5))av+=p*q;const imbalance=(bv+av)>0?(bv-av)/(bv+av):0;return {bid,ask,spread,imbalance,age,bidValue:bv,askValue:av};}
+function findBook(m){if(!m)return null;const direct=orderbooks[m.key]||orderbooks[m.symbol];if(direct)return direct;const target=m.symbol.toUpperCase();for(const [k,b] of Object.entries(orderbooks)){const parsed=parseMarketKey(k);if(parsed&&parsed.symbol.toUpperCase()===target)return b;}return null;}
+function findMarketForRecord(r){if(!r)return null;if(r.key){const exact=markets.find(x=>x.key===r.key);if(exact)return exact;}return markets.find(x=>x.symbol===r.symbol)||null;}
+function v5RecordBookSnapshot(){
+ const now=Date.now();
+ for(const m of markets){
+  const b=findBook(m),bk=bookMetrics(b,m);
+  if(!bk)continue;
+  const historyKey=m.key||m.symbol;const arr=Array.isArray(v5BookHistory[historyKey])?v5BookHistory[historyKey]:[];
+  const stamp=Number(b.received)||now;
+  if(arr.length&&arr[arr.length-1].stamp===stamp)continue;
+  arr.push({stamp,bidValue:bk.bidValue,askValue:bk.askValue,imbalance:bk.imbalance});
+  v5BookHistory[historyKey]=arr.slice(-8);
+ }
+ const keys=Object.keys(v5BookHistory);
+ if(keys.length>600)for(const k of keys.slice(0,keys.length-600))delete v5BookHistory[k];
+}
+function v5BookFlow(m){
+ const arr=v5BookHistory[m.key]||v5BookHistory[m.symbol]||[];
+ if(arr.length<2)return {state:'در حال جمع‌آوری',samples:arr.length,bidChange:null,askChange:null};
+ const a=arr[arr.length-2],b=arr[arr.length-1],now=Date.now();
+ // پس از توقف تب یا تأخیر شبکه، snapshotهای قدیمی نباید به‌عنوان جریان زنده عمق تفسیر شوند.
+ const maxGap=45000;
+ if(!Number.isFinite(a.stamp)||!Number.isFinite(b.stamp)||b.stamp<=a.stamp||now-b.stamp>maxGap||b.stamp-a.stamp>maxGap)
+  return {state:'نمونه‌های کهنه؛ در انتظار داده تازه',samples:arr.length,bidChange:null,askChange:null};
+ const pct=(oldVal,newVal)=>oldVal>0?(newVal/oldVal-1)*100:null;
+ const bidChange=pct(a.bidValue,b.bidValue),askChange=pct(a.askValue,b.askValue);
+ let state='متعادل';
+ if(bidChange!==null&&askChange!==null){
+  if(bidChange>12&&askChange<8&&b.imbalance>a.imbalance)state='تقویت نسبی عمق خرید';
+  else if(askChange>12&&bidChange<8&&b.imbalance<a.imbalance)state='تقویت نسبی عمق فروش';
+  else if(bidChange< -12&&askChange>=-8)state='کاهش عمق خرید';
+  else if(askChange< -12&&bidChange>=-8)state='کاهش عمق فروش';
+ }
+ return {state,samples:arr.length,bidChange,askChange};
+}
+function analyze(m){const cs=candles[m.key],cm=metrics(cs),bk=bookMetrics(findBook(m),m),flow=v5BookFlow(m);if(!cm||!bk||cm.age>30*60*1000||Date.now()-m.updated>90*1000)return {...m,ready:false,reason:'داده کندل، آمار یا اردربوک کهنه است'};const checks={volume:m.volumeUsdt>=cfg.minVolume,spread:bk.spread<=cfg.maxSpread,trend:cm.trend>0&&cm.trend1h>0&&m.last>cm.ema50,momentum:cm.rsi>=50&&cm.rsi<=72,volumeSpike:cm.volumeRatio>=1.05,notChasing:Math.abs(cm.change15)<=4.5,book:bk.imbalance>-.15,volatility:cm.atrPct>0&&cm.atrPct<=4.5};let score=0;score+=checks.trend?25:0;score+=checks.momentum?15:0;score+=checks.volumeSpike?15:0;score+=checks.spread?15:0;score+=checks.volume?10:0;score+=checks.book?10:0;score+=checks.volatility?10:0;const hard=checks.volume&&checks.spread&&checks.trend&&checks.notChasing&&checks.volatility;const ready=hard&&score>=cfg.minScore;const reason=Object.entries(checks).filter(([,v])=>!v).map(([k])=>({volume:'حجم کم',spread:'اسپرد زیاد',trend:'روند نامناسب',momentum:'مومنتوم ضعیف/بیش‌خرید',volumeSpike:'حجم تأیید نمی‌کند',notChasing:'حرکت تند اخیر',book:'فشار فروش',volatility:'نوسان نامناسب'}[k]));return {...m,...cm,book:bk,bookFlow:flow,checks,score,ready,reason:reason.join('، ')||'شرایط مناسب'};}
+function calcNet(entry,exit,fee=cfg.fee/100,slip=cfg.slippage/100){const buy=entry*(1+slip)*(1+fee),sell=exit*(1-slip)*(1-fee);return (sell/buy-1)*100;}
+function addSignals(){const open=trades.filter(t=>t.status==='open');const portfolioCap=cfg.capital*cfg.maxPositions;let committed=open.reduce((sum,t)=>sum+Math.max(0,num(t.capital)),0);for(const a of analyses.filter(x=>x.ready).sort((x,y)=>y.score-x.score)){if(open.length>=cfg.maxPositions)break;if(open.some(t=>t.symbol===a.symbol))continue;const existing=trades.find(t=>t.symbol===a.symbol&&Date.now()-t.signalAt<4*3600000);if(existing)continue;const allocation=Math.min(cfg.capital,Math.max(0,portfolioCap-committed));if(allocation<Math.min(5,cfg.capital))break;const entry=a.book.ask;if(!(entry>0))continue;const stop=entry*(1-cfg.stopLoss/100),target=entry*(1+cfg.takeProfit/100);const t={id:'v5-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),version:5,symbol:a.symbol,key:a.key,score:a.score,signalAt:Date.now(),entryAt:Date.now(),entryPrice:entry,entryAsk:a.book.ask,quantity:allocation/(entry*(1+cfg.slippage/100)*(1+cfg.fee/100)),capital:allocation,stop,target,fee:cfg.fee/100,slippage:cfg.slippage/100,maxHoldMinutes:cfg.maxHold,status:'open',exitPrice:null,exitAt:null,netPct:null,netUsdt:null,reason:'',checkpoints:{},peak:a.last,trough:a.last};trades.push(t);open.push(t);committed+=allocation;}save();}
+function closeTrade(t,price,why){if(!t||t.status!=='open'||!Number.isFinite(Number(price))||Number(price)<=0||!Number.isFinite(Number(t.entryPrice))||Number(t.entryPrice)<=0)return false;const pct=calcNet(Number(t.entryPrice),Number(price),Number(t.fee),Number(t.slippage));if(!Number.isFinite(pct))return false;t.exitPrice=Number(price);t.exitAt=Date.now();t.reason=String(why||'خروج');t.netPct=pct;t.netUsdt=Number(t.capital)*pct/100;t.status='closed';return true;}
+function updateTrades(){const now=Date.now();for(const t of trades.filter(x=>x.status==='open')){const m=findMarketForRecord(t),bk=bookMetrics(findBook(m),m||{});if(!bk||!(bk.bid>0))continue;const bid=bk.bid;t.peak=Math.max(t.peak||bid,bid);t.trough=Math.min(t.trough||bid,bid);const age=(now-t.entryAt)/60000,maxHold=Number(t.maxHoldMinutes)||cfg.maxHold;const stopHit=bid<=t.stop,targetHit=bid>=t.target;if(stopHit)closeTrade(t,bid,'حد ضرر');else if(targetHit)closeTrade(t,bid,'حد سود');else if(age>=maxHold)closeTrade(t,bid,'پایان زمان نگهداری');}save();}
+function render(){const ready=analyses.filter(x=>x.ready);$('mMarkets').textContent=fa(markets.length);$('mMarketHint').textContent=lastGood?'آخرین دریافت: '+new Date(lastGood).toLocaleTimeString('fa-IR'):'در انتظار داده';$('mSignals').textContent=fa(ready.length);const open=trades.filter(t=>t.status==='open');$('mOpen').textContent=fa(open.length);const closed=trades.filter(t=>t.status==='closed');const pnl=closed.reduce((s,t)=>s+num(t.netUsdt),0);$('mPnl').textContent=fmt(pnl,2)+' USDT';$('mPnl').className='v '+(pnl>=0?'good':'bad');
+const sorted=[...analyses].sort((a,b)=>(b.score||0)-(a.score||0));$('signalRows').innerHTML=sorted.length?sorted.slice(0,100).map(a=>`<tr><td><b>${esc(a.symbol)}</b></td><td>${fmt(a.last,6)}</td><td>${a.book?fmt(a.book.spread,3)+'%':'—'}</td><td>${fmt(a.volumeUsdt,0)}</td><td>${a.rsi?fmt(a.rsi,1):'—'}</td><td>${a.volumeRatio?fmt(a.volumeRatio,2)+'x':'—'}</td><td>${a.book?fmt(a.book.imbalance*100,1)+'%':'—'}</td><td><span class="score ${a.score>=cfg.minScore?'good':'muted'}">${a.score??'—'}</span></td><td>${a.ready?'<span class="pill good">آماده</span>':`<span class="pill warn">${esc(a.reason||'رد شده')}</span>`}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">داده‌ای برای نمایش نیست.</td></tr>';
+$('openRows').innerHTML=open.length?open.map(t=>{const m=findMarketForRecord(t),bk=bookMetrics(findBook(m),m||{}),px=bk?.bid||m?.bid||t.entryPrice,p=calcNet(t.entryPrice,px,t.fee,t.slippage);return `<tr><td>${esc(t.symbol)}</td><td>${new Date(t.entryAt).toLocaleString('fa-IR')}</td><td>${fmt(t.entryPrice,6)}</td><td>${fmt(px,6)}</td><td>${fmt(t.capital,2)}</td><td class="${p>=0?'good':'bad'}">${fmt(p,2)}%</td><td>${fmt(t.stop,6)}</td><td>${fmt(t.target,6)}</td><td><button class="btn" data-close="${esc(t.id)}">بستن</button></td></tr>`}).join(''):'<tr><td colspan="9" class="empty">هنوز معامله‌ای باز نیست.</td></tr>';
+const n=closed.length,w=closed.filter(t=>t.netUsdt>0).length,avg=n?closed.reduce((s,t)=>s+t.netPct,0)/n:0;let eq=0,peak=0,dd=0;for(const t of [...closed].sort((a,b)=>a.exitAt-b.exitAt)){eq+=t.netUsdt;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq);} $('hCount').textContent=fa(n);$('hWin').textContent=n?fmt(w/n*100,1)+'%':'—';$('hAvg').textContent=n?fmt(avg,2)+'%':'—';$('hDd').textContent=n?fmt(dd,2)+' USDT':'—';$('historyRows').innerHTML=closed.length?[...closed].sort((a,b)=>b.exitAt-a.exitAt).slice(0,100).map(t=>`<tr><td>${esc(t.symbol)}</td><td>${fmt(t.entryPrice,6)}</td><td>${fmt(t.exitPrice,6)}</td><td>${fa(Math.round((t.exitAt-t.entryAt)/60000))} دقیقه</td><td class="${t.netUsdt>=0?'good':'bad'}">${fmt(t.netUsdt,3)} USDT (${fmt(t.netPct,2)}%)</td><td>${esc(t.reason)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">تاریخچه‌ای وجود ندارد.</td></tr>';
+}
+function v5TrackMarkets(){
+ const keys=markets.map(m=>m.key);const now=Date.now();
+ if(!Array.isArray(v5MarketBaseline)){v5MarketBaseline=keys.slice();return;}
+ const known=new Set(v5MarketBaseline);
+ for(const m of markets){if(!known.has(m.key)){v5NewMarketWatch[m.key]={key:m.key,symbol:m.symbol,base:m.base,firstSeen:now};known.add(m.key);}}
+ v5MarketBaseline=Array.from(known).slice(-1200);
+ const entries=Object.entries(v5NewMarketWatch).sort((a,b)=>a[1].firstSeen-b[1].firstSeen);
+ if(entries.length>200)for(const [k] of entries.slice(0,entries.length-200))delete v5NewMarketWatch[k];
+}
+async function refresh(){if(busy)return;busy=true;$('refreshBtn').disabled=true;errors=[];try{if(Date.now()-lastStats>STATS_INTERVAL-1000||!markets.length){markets=await fetchStats();lastStats=Date.now();v5TrackMarkets();}if(Date.now()-lastBook>BOOK_INTERVAL-1000||!Object.keys(orderbooks).length){orderbooks=await fetchBooks();lastBook=Date.now();}if(Date.now()-lastCandle>CANDLE_INTERVAL-1000||!Object.keys(candles).length){const ranked=[...markets].sort((a,b)=>b.volumeUsdt-a.volumeUsdt);const start=v5Rotation%Math.max(1,ranked.length);const chosen=ranked.slice(start,start+MAX_CANDLE_MARKETS).concat(ranked.slice(0,Math.max(0,start+MAX_CANDLE_MARKETS-ranked.length)));v5Rotation=(start+MAX_CANDLE_MARKETS)%Math.max(1,ranked.length);let ok=0;for(const m of chosen){try{const c=await fetchCandle(m.symbol);if(c&&c.length>0){candles[m.key]=c;ok++;}}catch(e){errors.push(m.symbol+': '+e.message);}await new Promise(r=>setTimeout(r,350));}lastCandle=Date.now();if(ok===0)throw new Error('هیچ مجموعه کندل معتبری دریافت نشد');}
+v5RecordBookSnapshot();analyses=markets.map(analyze);v5RecordAIHistory();updateTrades();if(paperAuto)addSignals();v5ResolveForecasts();v5BuildForecasts();v5Save();lastGood=Date.now();render();v5Render();const validBooks=markets.filter(m=>bookMetrics(findBook(m),m)).length;const coverage=markets.length?Math.round(Object.keys(candles).filter(k=>candles[k]?.length>=MIN_CANDLES).length/markets.length*100):0;const tail=errors.length?' · خطای '+errors.length+' بازار':'';const health=(validBooks<markets.length*.5||coverage<5)?'warn':'good';setStatus('داده دریافت شد: '+markets.length+' بازار؛ کندل معتبر '+Object.keys(candles).length+' ('+coverage+'٪ پوشش)؛ اردربوک تازه '+validBooks+(tail||'') ,health);}catch(e){setStatus('خطا در دریافت داده: '+e.message+' · اطلاعات قبلی ممکن است نمایش داده شود.','warn');render();}finally{busy=false;$('refreshBtn').disabled=false;}}
+function closeManually(id){const t=trades.find(x=>x.id===id);if(!t||t.status!=='open')return;const m=findMarketForRecord(t),bk=bookMetrics(findBook(m),m||{});const bid=bk?.bid;if(!(bid>0)){alert('برای بستن معامله، اردربوک تازه و معتبر لازم است؛ قیمت قدیمی استفاده نشد.');return;}if(closeTrade(t,bid,'بستن دستی')){save();render();}}
+function exportCSV(){const rows=[['symbol','market_key','status','entry_time','exit_time','entry_price','exit_price','capital_usdt','net_pct','net_usdt','exit_reason','score']];for(const t of trades){rows.push([t.symbol,t.key||'',t.status,new Date(t.entryAt).toISOString(),t.exitAt?new Date(t.exitAt).toISOString():'',t.entryPrice,t.exitPrice??'',t.capital,t.netPct??'',t.netUsdt??'',t.reason,t.score]);}const safe=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const csv='\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nobitex-v5-trades.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function showSettings(){for(const k of Object.keys(DEFAULTS))$(k).value=cfg[k];$('paperAuto').checked=paperAuto;}
+function saveSettings(){const c={};for(const k of Object.keys(DEFAULTS))c[k]=num($(k).value);if(!validateCfg(c)){$('settingsMsg').textContent='یکی از مقادیر خارج از محدوده مجاز است.';return;}cfg=c;paperAuto=$('paperAuto').checked;save();$('settingsMsg').textContent='تنظیمات ذخیره شد؛ حالت معاملات خودکار فرضی '+(paperAuto?'روشن شد':'خاموش ماند')+'.';analyses=markets.map(analyze);render();}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+$('refreshBtn').addEventListener('click',refresh);$('exportBtn').addEventListener('click',exportCSV);$('saveSettings').addEventListener('click',saveSettings);$('openRows').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)closeManually(b.dataset.close);});$('clearBtn').addEventListener('click',()=>{if(confirm('تاریخچه معاملات، پیش‌بینی‌ها و رویدادهای V5 پاک شود؟ تنظیمات و تاریخچه رصد AI حفظ می‌شوند؛ نسخه‌های قبلی دست‌نخورده می‌مانند.')){trades=[];v5Forecasts=[];v5News=[];save();render();v5Render();}});
+$('v5FetchWorld')?.addEventListener('click',v5FetchWorld);$('v5RunDiagnostics')?.addEventListener('click',v5RunBrowserDiagnostics);window.addEventListener('pagehide',()=>{try{save();}catch(e){}});window.addEventListener('beforeunload',()=>{try{save();}catch(e){}});
+loadSaved();showSettings();render();v5Render();refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastStats=0;lastBook=0;refresh();}});
+
+// V5: آزمایش جهت بازار، ثبت snapshot و دفتر رویداد؛ هیچ احتمال کالیبره‌ای ادعا نمی‌شود.
+function v5Direction(a){
+ if(!a||!a.book||!Number.isFinite(a.score)||!Number.isFinite(a.last)||!Number.isFinite(a.ema21)||!Number.isFinite(a.rsi)||!Number.isFinite(a.atrPct))return null;
+ let x=0;const why=[];
+ if(a.trend>0){x+=2;why.push('EMA کوتاه بالای EMA میانی');}else if(a.trend<0){x-=2;why.push('چیدمان EMA نزولی');}
+ if(a.trend1h>0)x+=2;else if(a.trend1h<0)x-=2;
+ if(a.last>a.ema9)x++;else x--;if(a.last>a.ema21)x++;else x--;
+ if(a.ema9Slope>0.03)x++;else if(a.ema9Slope< -0.03)x--;
+ if(a.ema21Slope>0.02)x++;else if(a.ema21Slope< -0.02)x--;
+ if(a.rsi>=52&&a.rsi<=68)x++;else if(a.rsi<43||a.rsi>78)x--;
+ if(a.volumeRatio>=1.25&&a.change15>=0){x++;why.push('افزایش حجم همراه حرکت مثبت');}
+ if(a.volumeRatio>=1.25&&a.change15<0){x--;why.push('افزایش حجم همراه فشار منفی');}
+ if(a.book.imbalance>.12){x++;why.push('عدم‌تعادل دفتر سفارش به نفع خریدار');}else if(a.book.imbalance<-.12){x--;why.push('عدم‌تعادل دفتر سفارش به نفع فروشنده');}
+ if(a.bookFlow&&a.bookFlow.samples>=2){if(a.bookFlow.state==='تقویت نسبی عمق خرید'){x++;why.push('تقویت نسبی عمق خرید در snapshotهای متوالی');}else if(a.bookFlow.state==='تقویت نسبی عمق فروش'){x--;why.push('تقویت نسبی عمق فروش در snapshotهای متوالی');}}
+ if(a.failedBreakoutUp){x-=2;why.push('شکست ناموفق سقف و برگشت قیمت؛ احتمال تله خریداران');}else if(a.breakoutUp&&a.volumeRatio>=1.1){x+=2;why.push('شکست سقف ۲۰ کندل با تأیید حجم');}
+ if(a.failedBreakoutDown){x+=2;why.push('نفوذ ناموفق زیر کف و بازگشت قیمت؛ احتمال جذب فشار فروش');}else if(a.breakoutDown&&a.volumeRatio>=1.1){x-=2;why.push('شکست کف ۲۰ کندل با تأیید حجم');}
+ if(a.change15>2.2){x-=2;why.push('ریسک تعقیب حرکت صعودی تند');}else if(a.change15< -2.2){x+=2;why.push('ریسک تعقیب حرکت نزولی تند');}
+ if(a.atrPct>4.5){x=0;why.push('نوسان بسیار بالا؛ جهت قابل اتکا نیست');}
+ const dir=x>=4?'تمایل صعودی':x<=-4?'تمایل نزولی':'خنثی / نامشخص';
+ return {dir,score:x,reason:why.slice(0,4).join('؛ ')||'شواهد جهت‌دار کافی نیست'};
+}
+function v5VolumeAlert(a){
+ if(!a||!Number.isFinite(a.volumeRatio)||!Number.isFinite(a.change15))return {level:'داده ناکافی',reason:'برای تشخیص ناهنجاری، کندل و حجم معتبر لازم است'};
+ const vr=a.volumeRatio,chg=a.change15,upper=Number(a.upperWickPct)||0,lower=Number(a.lowerWickPct)||0;
+ if(vr>=2.5&&((chg>=1.8&&upper>=40)||a.failedBreakoutUp))return {level:'هشدار تله احتمالی',reason:'حجم بسیار بالاتر از میانه همراه جهش و سایه بالایی/شکست ناموفق؛ احتمال خرید هیجانی'};
+ if(vr>=2.5&&chg>=3.5)return {level:'جهش پرریسک',reason:'جهش تند قیمت با حجم غیرعادی؛ احتمال تعقیب قیمت و برگشت بالا'};
+ if(vr>=1.8&&chg>=0.5&&chg<=2.5&&lower>=35&&a.lastClose>a.ema9)return {level:'فعالیت خرید برای بررسی',reason:'حجم بالاتر از میانه همراه برگشت از سایه پایینی؛ به‌تنهایی اثبات ورود نقدینگی نیست'};
+ if(vr>=1.8&&chg< -1.2)return {level:'فشار فروش حجیم',reason:'حجم غیرعادی همراه افت قیمت؛ مراقب تشدید عرضه باشید'};
+ if(vr>=1.8)return {level:'حجم غیرعادی',reason:'حجم کندل اخیر دست‌کم ۱٫۸ برابر میانه ۲۰ کندل قبلی است؛ جهت جریان قطعی نیست'};
+ return {level:'عادی',reason:'ناهنجاری برجسته‌ای در حجم اخیر دیده نشد'};
+}
+function v5Risk(a){
+ if(!a||!a.book||!Number.isFinite(a.last)||!Number.isFinite(a.atrPct))return {level:'نامشخص',score:0,reason:'داده معتبر کافی نیست'};
+ let score=0;const why=[];
+ if(a.book.imbalance<-.18){score+=2;why.push('فشار فروش در پنج سطح اول دفتر سفارش');}
+ if(a.bookFlow&&a.bookFlow.samples>=2&&a.bookFlow.state==='تقویت نسبی عمق فروش'){score+=1;why.push('تقویت نسبی عمق فروش در snapshotهای متوالی');}
+ if(a.bookFlow&&a.bookFlow.samples>=2&&a.bookFlow.state==='کاهش عمق خرید'){score+=1;why.push('کاهش عمق سفارش‌های خرید');}
+ if(a.volumeRatio>=1.5&&a.change15<-.25){score+=2;why.push('حجم غیرعادی همراه افت قیمت');}
+ const va=v5VolumeAlert(a);if(va.level==='هشدار تله احتمالی'||va.level==='جهش پرریسک'){score+=2;why.push(va.reason);}
+ if(a.failedBreakoutUp){score+=2;why.push('شکست ناموفق سقف و سایه بالایی بلند؛ ریسک تله خریداران');}
+ if(a.breakoutDown){score+=3;why.push('شکست کف محدوده ۲۰ کندل');}
+ else if(a.failedBreakoutDown){why.push('بازگشت از زیر کف؛ نشانه احتمالی جذب فشار فروش، نه سیگنال قطعی');}
+ else if(Number.isFinite(a.rangeLow)&&a.rangeLow>0&&a.last<=a.rangeLow*(1+Math.max(.15,a.atrPct*.2)/100)){score+=1;why.push('قیمت نزدیک حمایت کوتاه‌مدت');}
+ if(a.rsi<35){score+=1;why.push('RSI در محدوده ضعف شدید');}
+ if(a.trend<0&&a.trend1h<0){score+=1;why.push('روند کوتاه و یک‌ساعته منفی');}
+ if(a.book.spread>Math.max(0.35,cfg.maxSpread*.8)){score+=1;why.push('اسپرد بالا و ریسک اجرای معامله');}
+ if(a.atrPct>4.5){score+=1;why.push('نوسان بسیار بالا');}
+ const level=score>=5?'زیاد':score>=3?'متوسط':score>=1?'مراقبت':'پایین';
+ return {level,score,reason:why.join('؛ ')||'نشانه پررنگ ریسک فروش مشاهده نشد'};
+}
+function v5BuildForecasts(){for(const a of analyses){a.v5=v5Direction(a);a.v5Risk=v5Risk(a);} if(Date.now()-v5LastForecast>15*60*1000){const now=Date.now(),minute=Math.floor(now/60000);for(const a of analyses.filter(x=>x.book&&x.v5&&Number.isFinite(x.last)&&x.last>0)){const snapshotKey=(a.key||a.symbol)+'|'+minute;if(v5Forecasts.some(f=>f.snapshotKey===snapshotKey))continue;v5Forecasts.push({id:'f5-'+now+'-'+(a.key||a.symbol),snapshotKey,at:now,symbol:a.symbol,key:a.key,price:a.last,direction:a.v5.dir,score:a.v5.score,riskLevel:a.v5Risk.level,riskScore:a.v5Risk.score,riskReason:a.v5Risk.reason,horizonMs:15*60*1000,model:'v5-rule-experimental-25',resolved:false});}v5Forecasts=v5Forecasts.slice(-3000);v5LastForecast=now;v5Save();}}
+function v5Save(){try{localStorage.setItem(STORE,JSON.stringify({version:2,settings:cfg,trades:trades.slice(-1000),forecasts:v5Forecasts.slice(-3000),news:v5News.slice(-200),paperAuto,v5LastForecast,bookHistory:v5BookHistory,marketBaseline:v5MarketBaseline,newMarketWatch:v5NewMarketWatch,aiHistory:v5AIHistory}));}catch(e){setStatus('ذخیره اطلاعات نسخه ۵ ناموفق بود.','warn');}}
+const V5_AI_ASSETS=[
+ {bases:['tao'],name:'Bittensor',area:'شبکه و بازار خدمات هوش مصنوعی',kind:'AI بومی'},
+ {bases:['render','rndr'],name:'Render',area:'رایانش GPU و رندرینگ',kind:'محاسبات AI'},
+ {bases:['fet','asi'],name:'Artificial Superintelligence Alliance',area:'عامل‌های هوشمند و زیرساخت AI',kind:'عامل‌های AI'},
+ {bases:['virtual'],name:'Virtuals Protocol',area:'اقتصاد عامل‌های هوشمند',kind:'عامل‌های AI'},
+ {bases:['near'],name:'NEAR',area:'بلاک‌چین و زیرساخت برنامه‌های AI',kind:'زیرساخت'},
+ {bases:['akt'],name:'Akash Network',area:'بازار رایانش ابری غیرمتمرکز',kind:'محاسبات AI'},
+ {bases:['icp'],name:'Internet Computer',area:'زیرساخت محاسباتی و برنامه‌های AI',kind:'زیرساخت'},
+ {bases:['grt'],name:'The Graph',area:'ایندکس‌گذاری و دسترسی به داده بلاک‌چین؛ مرتبط با داده AI',kind:'داده و زیرساخت'},
+ {bases:['fil'],name:'Filecoin',area:'ذخیره‌سازی غیرمتمرکز؛ زیرساخت داده',kind:'داده و زیرساخت'},
+ {bases:['ar'],name:'Arweave',area:'ذخیره‌سازی دائمی داده',kind:'داده و زیرساخت'},
+ {bases:['glm'],name:'Golem',area:'بازار محاسبات توزیع‌شده',kind:'محاسبات'},
+ {bases:['io'],name:'io.net',area:'تجمیع منابع GPU غیرمتمرکز',kind:'محاسبات AI'},
+ {bases:['aioz'],name:'AIOZ Network',area:'زیرساخت توزیع محتوا و محاسبات',kind:'زیرساخت'},
+ {bases:['wld'],name:'Worldcoin / World',area:'هویت دیجیتال؛ مجاور اکوسیستم AI',kind:'مجاور AI'}
+];
+function v5RecordAIHistory(){
+ const now=Date.now();
+ for(const item of V5_AI_ASSETS){
+  const candidates=markets.filter(x=>item.bases.includes(String(x.base).toLowerCase())&&Number.isFinite(x.volumeUsdt)&&x.volumeUsdt>0);
+  candidates.sort((a,b)=>(b.volumeUsdt-a.volumeUsdt)||((a.quote==='usdt'?0:1)-(b.quote==='usdt'?0:1)));
+  const m=candidates[0];if(!m)continue;
+  const key=m.key;const hist=Array.isArray(v5AIHistory[key])?v5AIHistory[key]:[];
+  if(hist.length&&now-hist[hist.length-1].at<5*60*1000)continue;
+  const bk=bookMetrics(findBook(m),m);const depth=bk?bk.bidValue+bk.askValue:null;
+  hist.push({at:now,symbol:m.symbol,price:m.last,volume24:m.volumeUsdt,depth});
+  v5AIHistory[key]=hist.slice(-288);
+ }
+ // محدودیت حافظه: فقط ۱۴ بازار فعال برتر در فهرست موضوعی و حداکثر ۲۸۸ مشاهده برای هر بازار.
+ const keys=Object.keys(v5AIHistory);if(keys.length>40){for(const k of keys.slice(0,keys.length-40))delete v5AIHistory[k];}
+}
+function v5RenderAIHistory(){
+ const body=$('v5AIHistoryRows');if(!body)return;const now=Date.now(),rows=[];
+ for(const item of V5_AI_ASSETS){
+  const candidates=markets.filter(x=>item.bases.includes(String(x.base).toLowerCase())&&Number.isFinite(x.volumeUsdt)&&x.volumeUsdt>0);
+  candidates.sort((a,b)=>(b.volumeUsdt-a.volumeUsdt)||((a.quote==='usdt'?0:1)-(b.quote==='usdt'?0:1)));
+  const m=candidates[0];if(!m)continue;const hist=(v5AIHistory[m.key]||[]).filter(x=>Number.isFinite(x.at)&&now-x.at<=7*24*60*60*1000);
+  if(!hist.length){rows.push({symbol:m.symbol,duration:'در انتظار نمونه',price:'—',volume:'—',depth:'—',quality:'هنوز مشاهدهٔ زمانی ثبت نشده'});continue;}
+  const first=hist[0],last=hist[hist.length-1],age=last.at-first.at;
+  const findAgo=ms=>{const target=now-ms;let best=null;for(const h of hist){if(h.at<=target&&(!best||h.at>best.at))best=h;}return best;};
+  const pct=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&a>0?(b/a-1)*100:null;
+  const h1=findAgo(60*60*1000),h24=findAgo(24*60*60*1000);
+  const price=pct(h1?.price,m.last),volume=pct(h1?.volume24,m.volumeUsdt),depth=pct(h1?.depth,last.depth);
+  const full24=!!h24&&now-h24.at>=23*60*60*1000;
+  const q=hist.length>=3&&age>=10*60*1000?'نمونه‌های زمانی قابل مقایسه':hist.length>=2?'در حال جمع‌آوری؛ سابقه کوتاه':'نمونه ناکافی';
+  rows.push({symbol:m.symbol,duration:fa(Math.floor(age/60000))+' دقیقه · '+fa(hist.length)+' نمونه',price:price===null?'نیازمند ۱ ساعت داده':fmt(price,2)+'٪ در ۱ ساعت',volume:volume===null?'نیازمند ۱ ساعت داده':fmt(volume,1)+'٪ در ۱ ساعت',depth:depth===null?'عمق ناموجود/قدیمی':fmt(depth,1)+'٪ در ۱ ساعت',quality:full24?'دارای مبنای ۲۴ساعته':q});
+ }
+ body.innerHTML=rows.length?rows.map(x=>`<tr><td>${esc(x.symbol)}</td><td>${esc(x.duration)}</td><td>${esc(x.price)}</td><td>${esc(x.volume)}</td><td>${esc(x.depth)}</td><td>${esc(x.quality)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">فعلاً بازار AI فعال در نوبیتکس از فهرست رصد پیدا نشد.</td></tr>';
+}
+function v5AIOpportunityScore(x){
+ const a=x&&x.a;
+ if(!a||!a.book||!a.v5||!Number.isFinite(a.score)||!Number.isFinite(a.volumeRatio)||!Number.isFinite(a.book.imbalance))return null;
+ // امتیاز فرصت فقط وقتی محاسبه می‌شود که کیفیت پایه داده/نقدشوندگی قابل قبول باشد؛
+ // بازار کم‌حجم، اسپرددار، کم‌سابقه یا دارای داده کهنه نباید رتبه فرصت بگیرد.
+ const cs=Array.isArray(candles[a.key])?candles[a.key]:[];
+ const depth=num(a.book.bidValue)+num(a.book.askValue);
+ const fresh=Number.isFinite(a.updated)&&Date.now()-a.updated<=90000&&Number.isFinite(a.book.age)&&a.book.age<=60000&&Number.isFinite(a.age)&&a.age<=30*60*1000;
+ if(a.volumeUsdt<cfg.minVolume||a.book.spread>cfg.maxSpread||!(depth>0)||cs.length<MIN_CANDLES||!fresh)return null;
+ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const technical=clamp(a.score,0,100);
+ const direction=clamp((a.v5.score+12)/24*100,0,100);
+ const volume=clamp(a.volumeRatio/2*100,0,100);
+ const book=clamp((a.book.imbalance+.5)*100,0,100);
+ let score=technical*.40+direction*.25+volume*.15+book*.10+10;
+ if(a.bookFlow?.state==='تقویت نسبی عمق خرید')score+=5;
+ if(a.bookFlow?.state==='تقویت نسبی عمق فروش'||a.bookFlow?.state==='کاهش عمق خرید')score-=5;
+ if(a.v5Risk?.level==='زیاد')score-=20;else if(a.v5Risk?.level==='متوسط')score-=10;else if(a.v5Risk?.level==='مراقبت')score-=4;
+ const alert=v5VolumeAlert(a);
+ if(alert.level==='هشدار تله احتمالی')score-=15;
+ else if(alert.level==='جهش پرریسک'||alert.level==='فشار فروش حجیم')score-=10;
+ if(a.book.spread>cfg.maxSpread)score-=10;
+ return Math.round(clamp(score,0,100));
+}
+function v5RenderInnovation(){
+ v5RenderAIHistory();
+ const found=[];
+ for(const item of V5_AI_ASSETS){
+  // اگر یک دارایی چند بازار (مثلاً USDT و RLS) داشته باشد، جفت با بیشترین حجم معادل USDT انتخاب می‌شود؛ در تساوی، بازار USDT اولویت دارد.
+  const candidates=markets.filter(x=>item.bases.includes(String(x.base).toLowerCase())&&Number.isFinite(x.volumeUsdt)&&x.volumeUsdt>0);
+  candidates.sort((a,b)=>(b.volumeUsdt-a.volumeUsdt)||((a.quote==='usdt'?0:1)-(b.quote==='usdt'?0:1)));
+  const m=candidates[0];
+  if(!m)continue;
+  const a=analyses.find(x=>x.symbol===m.symbol);
+  const score=a&&Number.isFinite(a.score)?Math.round(a.score):null;
+  found.push({item,m,a,score,watchScore:null,marketCount:candidates.length});
+ }
+ for(const x of found)x.watchScore=v5AIOpportunityScore(x);
+ found.sort((a,b)=>(b.watchScore??-1)-(a.watchScore??-1)||b.m.volumeUsdt-a.m.volumeUsdt);
+ const ready=found.filter(x=>x.a&&x.a.ready);
+ const aiBull=found.filter(x=>x.a?.v5?.dir==='تمایل صعودی');
+ const aiHighRisk=found.filter(x=>x.a?.v5Risk?.level==='زیاد');
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=fa(v);};
+ set('aiFound',found.length);set('aiReady',ready.length);set('aiBullCount',aiBull.length);set('aiHighRiskCount',aiHighRisk.length);
+ const body=$('aiRadarRows');
+ if(body)body.innerHTML=found.length?found.map(x=>{
+  const risk=x.a?.v5Risk?.level||'داده کافی نیست';
+  const volumeAlert=v5VolumeAlert(x.a);
+  const cs=candles[x.m.key]||[];
+  const bk=x.a?.book||bookMetrics(findBook(x.m),x.m);
+  const freshStats=Number.isFinite(x.m.updated)&&Date.now()-x.m.updated<=90000;
+  const freshBook=!!bk&&bk.age<=60000;
+  const volumeOK=Number.isFinite(x.m.volumeUsdt)&&x.m.volumeUsdt>=cfg.minVolume;
+  const spreadOK=!!bk&&bk.spread<=cfg.maxSpread;
+  const candleOK=cs.length>=MIN_CANDLES;
+  const depth= bk ? bk.bidValue+bk.askValue : 0;
+  const blockers=[];
+  if(!volumeOK)blockers.push('حجم ۲۴ساعت زیر حد تنظیم‌شده');
+  if(!spreadOK)blockers.push('اسپرد نامناسب/ناموجود');
+  if(!(depth>0))blockers.push('عمق دفتر سفارش ناموجود');
+  if(!candleOK)blockers.push('کمتر از ۴۰ کندل');
+  if(!freshStats||!freshBook)blockers.push('داده بازار یا دفتر سفارش کهنه');
+  const quality=blockers.length===0?'داده و نقدشوندگی قابل بررسی':(blockers.length>=3?'پوشش/نقدشوندگی ناکافی':'نیازمند احتیاط');
+  const qualityClass=blockers.length===0?'good':blockers.length>=3?'bad':'warn';
+  const enough=!!(x.a&&x.a.book&&Number.isFinite(x.a.rsi));
+  const state=x.a?.ready?'فیلتر اصلی را گذرانده':enough?'داده فنی موجود؛ فیلتر ورود رد شده':'بازار پیدا شد؛ کندل/دفتر سفارش کافی نیست';
+  const direction=x.a?.v5?`${x.a.v5.dir} (${fa(x.a.v5.score)})`:'داده جهت کافی نیست';
+  const note=x.a?.v5Risk?.reason||x.a?.reason||'برای ارزیابی به داده تازه نیاز است';
+  return `<tr><td><b>${esc(x.m.symbol)}</b><div class="small">${esc(x.item.name)} · ${esc(x.item.bases.join('/').toUpperCase())}</div></td><td>${esc(x.item.area)} <span class="pill">${esc(x.item.kind)}</span></td><td>${state}${x.marketCount>1?' · جفت منتخب از '+fa(x.marketCount)+' بازار':''}</td><td>${fmt(x.m.last,6)}</td><td>${fmt(x.m.volumeUsdt,0)}</td><td>${depth>0?fmt(depth,0)+' USDT':'—'}</td><td class="${qualityClass}">${quality}<div class="small">${esc(blockers.length?blockers.join('؛ '):'حجم و اسپرد از حدود تنظیمات عبور کرده؛ عمق و حداقل تاریخچه موجود است')}</div></td><td>${x.score===null?'—':fa(x.score)+'/۱۰۰'}</td><td class="${x.watchScore===null?'muted':x.watchScore>=70?'good':x.watchScore>=50?'warn':'muted'}">${x.watchScore===null?'داده ناکافی':fa(x.watchScore)+'/۱۰۰'}</td><td>${esc(direction)}</td><td class="${volumeAlert.level.includes('هشدار')||volumeAlert.level.includes('پرریسک')?'bad':volumeAlert.level.includes('فشار')?'warn':'muted'}">${esc(volumeAlert.level)}<div class="small">${esc(volumeAlert.reason)}</div></td><td>${esc(risk)}</td><td>${esc(note)}</td></tr>`;
+ }).join(''):'<tr><td colspan="13" class="empty">هیچ‌یک از دارایی‌های فهرست موضوعی در بازارهای فعال فعلی نوبیتکس پیدا نشد. قیمت یا سیگنال بیرونی در این بخش جعل نمی‌شود.</td></tr>';
+ const absent=V5_AI_ASSETS.filter(x=>!found.some(f=>f.item===x));
+ const missing=$('aiNotListedRows');
+ if(missing)missing.innerHTML=absent.length?absent.map(x=>`<tr><td><b>${esc(x.bases.join(' / ').toUpperCase())}</b></td><td>${esc(x.name)}</td><td>${esc(x.area)}</td><td><span class="pill warn">در بازار فعال نوبیتکس پیدا نشد</span></td></tr>`).join(''):'<tr><td colspan="4" class="empty">تمام موارد فهرست در بازارهای فعال پیدا شدند.</td></tr>';
+ // The API request currently asks for a 30-day window. Shorter returned history means limited coverage, not proof of a new listing.
+ const recent=[];
+ for(const m of markets){
+  const cs=candles[m.key];if(!Array.isArray(cs)||cs.length===0)continue;
+  const first=cs[0]?.t;if(!Number.isFinite(first))continue;
+  const expected=480;const short=cs.length<expected-24;
+  if(short)recent.push({m,cs,first,shortfall:expected-cs.length});
+ }
+ recent.sort((a,b)=>a.cs.length-b.cs.length||a.first-b.first);
+ set('newMarketCount',recent.length);
+ set('newCoverageCount',Object.keys(candles).filter(k=>Array.isArray(candles[k])&&candles[k].length>=MIN_CANDLES).length);
+ const nr=$('newMarketRows');
+ if(nr)nr.innerHTML=recent.length?recent.slice(0,60).map(x=>{
+  const status=x.cs.length<MIN_CANDLES?'کمتر از حداقل ۴۰ کندل؛ بدون تحلیل':'پوشش کمتر از پنجره ۳۰روزه؛ نیازمند بررسی';
+  return `<tr><td>${esc(x.m.symbol)}</td><td>${new Date(x.first*1000).toLocaleString('fa-IR')}</td><td>${fa(x.cs.length)}</td><td>${fmt(x.m.volumeUsdt,0)}</td><td><span class="pill warn">${status}</span></td></tr>`;
+ }).join(''):'<tr><td colspan="5" class="empty">در پنجره داده فعلی، بازار با پوشش تاریخی کوتاه/ناقص شناسایی نشد.</td></tr>';
+ const newly=Object.values(v5NewMarketWatch).sort((a,b)=>b.firstSeen-a.firstSeen);
+ const seenRows=$('v5NewSeenRows');
+ if(seenRows)seenRows.innerHTML=newly.length?newly.slice(0,60).map(x=>{const m=markets.find(y=>y.key===x.key);const cs=candles[x.key]||[];const status=cs.length>=MIN_CANDLES?'کندل کافی برای تحلیل':cs.length?'کندل ناکافی؛ فقط دیده‌بانی':'هنوز کندلی دریافت نشده';return `<tr><td>${esc(x.symbol)}</td><td>${new Date(x.firstSeen).toLocaleString('fa-IR')}</td><td>${m?fmt(m.last,6):'—'}</td><td>${m?fmt(m.volumeUsdt,0):'—'}</td><td>${fa(cs.length)}</td><td>${status}</td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">از زمان شروع رصد، بازار تازه‌ای به فهرست اضافه نشده است. بازارهای موجود در اولین اجرا مبنا محسوب شده‌اند.</td></tr>';
+}
+function v5Render(){const valid=analyses.filter(a=>a.book&&a.v5);const bull=valid.filter(a=>a.v5.score>=3).length,bear=valid.filter(a=>a.v5.score<=-3).length;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};set('v5Coverage',fa(valid.length)+' / '+fa(markets.length));set('v5Bull',fa(bull));set('v5Bear',fa(bear));set('v5ForecastCount',fa(v5Forecasts.length));set('v5RiskCount',fa(valid.filter(a=>a.v5Risk&&a.v5Risk.score>=3).length));const done=v5Forecasts.filter(f=>f.resolved&&f.status!=='stale'),stale=v5Forecasts.filter(f=>f.status==='stale'),wins=done.filter(f=>f.hit),directional=done.filter(f=>f.direction!=='خنثی / نامشخص');const ds=$('v5ForecastStats');if(ds){const acc=directional.length?Math.round(directional.filter(f=>f.hit).length/directional.length*100):null;ds.textContent='ارزیابی‌شده: '+fa(done.length)+' · ازدست‌رفته/کهنه: '+fa(stale.length)+' · دقت جهت‌دار: '+(acc===null?'هنوز داده کافی نیست':fa(acc)+'٪')+' · دقت شامل حالت خنثی: '+(done.length?fa(Math.round(wins.length/done.length*100))+'٪':'هنوز داده کافی نیست')+' · این آمار اولیه و بدون کالیبراسیون است.';}const body=$('v5ForecastRows');if(body)body.innerHTML=valid.sort((a,b)=>(b.v5Risk.score-a.v5Risk.score)||(Math.abs(b.v5.score)-Math.abs(a.v5.score))).slice(0,80).map(a=>`<tr><td>${esc(a.symbol)}</td><td>${fmt(a.last,6)}</td><td class="${a.v5.score>=3?'good':a.v5.score<=-3?'bad':'muted'}">${esc(a.v5.dir)}</td><td>${fmt(a.v5.score,0)} امتیاز</td><td>${fmt(a.rsi,1)}</td><td>${fmt(a.book.imbalance*100,1)}%</td><td>${esc(a.bookFlow?.state||'در حال جمع‌آوری')} · ${fa(a.bookFlow?.samples||0)} نمونه</td><td class="${a.v5Risk.score>=5?'bad':a.v5Risk.score>=3?'warn':'muted'}">${esc(a.v5Risk.level)} (${fa(a.v5Risk.score)})</td><td>${esc(a.v5Risk.reason+' · '+(a.v5.reason||a.reason||''))}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">داده معتبر کافی نیست؛ پوشش کندل و دفتر سفارش را بررسی کنید.</td></tr>';const nl=$('v5NewsList');if(nl)nl.innerHTML=v5News.length?[...v5News].reverse().map(n=>`<div class="card" style="margin:7px 0"><b>${esc(n.title)}</b> · <span class="pill">${esc(n.impact)}</span><div class="small">${esc(n.asset)} · ${esc(n.source)} · ${new Date(n.at).toLocaleString('fa-IR')}</div></div>`).join(''):'هنوز رویدادی ثبت نشده است.';v5RenderInnovation();}
+function v5ExportForecasts(){const rows=[['id','timestamp','symbol','market_key','price_at_forecast','direction','direction_score','horizon_minutes','resolved','status','stale_reason','outcome','actual_change_pct','hit','resolved_at','risk_level','risk_score','risk_reason','model']];for(const f of v5Forecasts){rows.push([f.id,new Date(f.at).toISOString(),f.symbol,f.key??'',f.price,f.direction,f.score,Math.round(f.horizonMs/60000),f.resolved?'yes':'no',f.status??(f.resolved?'resolved':'pending'),f.staleReason??'',f.outcome??'',f.actualChangePct??'',f.status==='stale'?'':(f.resolved?(f.hit?'yes':'no'):''),f.resolvedAt?new Date(f.resolvedAt).toISOString():'',f.riskLevel??'',f.riskScore??'',f.riskReason??'',f.model]);}const safe=v=>{let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};const csv='\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nobitex-v5-forecasts.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function v5FormatCompact(value){if(!Number.isFinite(value))return '—';const a=Math.abs(value);if(a>=1e12)return (value/1e12).toFixed(2)+'T';if(a>=1e9)return (value/1e9).toFixed(2)+'B';if(a>=1e6)return (value/1e6).toFixed(2)+'M';if(a>=1e3)return (value/1e3).toFixed(2)+'K';return value.toFixed(2);}
+function v5SafeArticleUrl(raw){try{const u=new URL(String(raw||''));return u.protocol==='https:'?u.href:null;}catch(_){return null;}}
+function v5ClassifyWorldArticle(a){const t=((a.title||'')+' '+(a.domain||'')).toLowerCase();const tags=[];if(/artificial intelligence|\bai\b|gpu|chip|semiconductor|datacenter|data center|nvidia|openai|machine learning|robotics/.test(t))tags.push('هوش مصنوعی و فناوری');if(/bitcoin|crypto|cryptocurrency|ethereum|blockchain|token|defi|stablecoin|exchange/.test(t))tags.push('رمزارز');if(/interest rate|inflation|central bank|federal reserve|fed |ecb|bank of japan|bond|treasury|recession|gdp|oil price|geopolitic|sanction|election/.test(t))tags.push('اقتصاد و ژئوپلیتیک');return tags.length?tags:['عمومی / نیازمند بررسی'];}
+function v5RenderWorldNews(){const box=$('v5NewsFeed');if(!box)return;if(!v5WorldArticles.length){box.textContent='خبر معتبری در دریافت اخیر برنگشته است؛ ممکن است منبع در دسترس نباشد یا نتیجه‌ای مطابق جست‌وجو پیدا نشده باشد.';return;}box.innerHTML=v5WorldArticles.slice(0,24).map(a=>{const dt=a.seendate?String(a.seendate).replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/,'$1-$2-$3 $4:$5:$6 UTC'):'';const href=v5SafeArticleUrl(a.url);const title=esc(a.title||'بدون عنوان');const tags=v5ClassifyWorldArticle(a).map(x=>`<span class=\"pill\">${esc(x)}</span>`).join(' ');return `<div class=\"card\" style=\"margin:7px 0\"><b>${href?`<a href=\"${esc(href)}\" target=\"_blank\" rel=\"noopener noreferrer\">${title}</a>`:title}</b><div style=\"margin-top:5px\">${tags}</div><div class=\"small\">${esc(a.domain||'منبع نامشخص')} · ${esc(dt)} · ${esc(a.language||'')}</div></div>`;}).join('');}
+async function v5FetchWorld(){
+ const status=$('v5WorldStatus'),btn=$('v5FetchWorld');
+ if(v5WorldBusy)return;
+ v5WorldBusy=true;if(btn){btn.disabled=true;btn.textContent='در حال دریافت…';}
+ if(status)status.textContent='در حال دریافت داده از منابع عمومی…';
+ const errs=[];let got=0;
+ try{
+  try{const g=await getJSON('https://api.coingecko.com/api/v3/global',15000);const d=g?.data;if(!d)throw new Error('ساختار پاسخ بازار جهانی نامعتبر است');const cap=num(d.total_market_cap?.usd),vol=num(d.total_volume?.usd),dom=num(d.market_cap_percentage?.btc),chg=num(d.market_cap_change_percentage_24h_usd);$('v5GlobalCap').textContent=cap?'$'+v5FormatCompact(cap):'—';$('v5GlobalVolume').textContent=vol?'$'+v5FormatCompact(vol):'—';$('v5BtcDominance').textContent=Number.isFinite(dom)?dom.toFixed(2)+'٪':'—';$('v5GlobalChange').textContent=Number.isFinite(chg)?(chg>0?'+':'')+chg.toFixed(2)+'٪':'—';$('v5GlobalCapChange').textContent='به‌روزرسانی منبع: '+(d.updated_at?new Date(d.updated_at*1000).toLocaleString('fa-IR'):'زمان منبع نامشخص');got++;v5SetWorldSource('coingecko',true,'پاسخ معتبر دریافت شد');}catch(e){v5SetWorldSource('coingecko',false,'خطا: '+e.message);errs.push('CoinGecko: '+e.message);}
+  try{const q='(cryptocurrency OR bitcoin OR ethereum OR crypto OR blockchain OR "artificial intelligence" OR AI OR GPU OR semiconductor OR datacenter OR interest rate OR inflation OR central bank)';const url='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:q,mode:'ArtList',format:'json',maxrecords:'40',timespan:'24h',sort:'DateDesc'}).toString();const n=await getJSON(url,20000);const arr=Array.isArray(n.articles)?n.articles:[];const seen=new Set();v5WorldArticles=arr.filter(a=>a&&v5SafeArticleUrl(a.url)&&a.title).filter(a=>{const k=v5SafeArticleUrl(a.url).split('?')[0];if(seen.has(k))return false;seen.add(k);return true;}).slice(0,24);v5WorldFetchedAt=Date.now();v5RenderWorldNews();$('v5NewsFeedMeta').textContent='تعداد خبرهای دریافت‌شده: '+fa(v5WorldArticles.length)+' · آخرین دریافت: '+new Date(v5WorldFetchedAt).toLocaleString('fa-IR')+' · GDELT DOC 2.0؛ نتایج باید از نظر اعتبار و ارتباط بررسی شوند.';got++;v5SetWorldSource('gdelt',true,fa(v5WorldArticles.length)+' خبر معتبر از نظر ساختار');}catch(e){v5SetWorldSource('gdelt',false,'خطا: '+e.message);errs.push('GDELT: '+e.message);}
+  const ecbSpecs=[['نرخ سیاستی ECB','FM','B.U2.EUR.4F.KR.MRR_FR.LEV','v5EcbRate','v5EcbRateDate','%',2],['تورم HICP منطقه یورو','ICP','M.U2.N.000000.4.ANR','v5EcbInflation','v5EcbInflationDate','%',2],['نرخ مرجع USD/EUR','EXR','D.USD.EUR.SP00.A','v5EurUsd','v5EurUsdDate','',4]];
+  const ecbResults=await Promise.allSettled(ecbSpecs.map(x=>v5FetchEcbSeries(x[1],x[2])));let ecbOk=0;ecbResults.forEach((r,i)=>{const q=ecbSpecs[i];if(r.status==='fulfilled'){v5SetMacro(q[3],q[4],r.value,q[5],q[6]);ecbOk++;}else errs.push('ECB '+q[0]+': '+(r.reason?.message||'خطا'));});if(ecbOk){got++;v5SetWorldSource('ecb',true,fa(ecbOk)+' از ۳ شاخص دریافت شد');}else v5SetWorldSource('ecb',false,'هر سه شاخص ناموفق بودند');
+  try{const wb=await getJSON('https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&per_page=8',15000);const rows=Array.isArray(wb?.[1])?wb[1]:[];const latest=rows.find(x=>x&&x.value!==null&&Number.isFinite(Number(x.value)));if(!latest)throw new Error('بانک جهانی مقدار CPI قابل استفاده برنگرداند');v5SetMacro('v5UsInflation','v5UsInflationDate',{value:Number(latest.value),period:latest.date},'%');got++;v5SetWorldSource('worldbank',true,'CPI سالانه برای '+latest.date+' دریافت شد');}catch(e){v5SetWorldSource('worldbank',false,'خطا: '+e.message);errs.push('World Bank: '+e.message);}
+  v5MacroFetchedAt=Date.now();const macro=$('v5MacroStatus');if(macro)macro.textContent='آخرین تلاش دریافت شاخص‌های کلان: '+new Date(v5MacroFetchedAt).toLocaleString('fa-IR')+' · داده‌های ECB با تناوب روزانه/ماهانه و CPI بانک جهانی با تناوب سالانه منتشر می‌شوند.';
+  v5WorldErrors=errs;
+  if(status)status.textContent=got===4&&ecbOk===3?'هر چهار گروه منبع دریافت شدند و هر سه شاخص ECB هم پاسخ دادند.':got>0?'دریافت ناقص بود؛ '+fa(got)+' از ۴ گروه منبع موفق شدند؛ شاخص‌های ECB: '+fa(ecbOk)+' از ۳.':'دریافت منابع ناموفق بود.'+(errs.length?' '+errs.join(' | '):'');
+  if(errs.length)setStatus('منابع خارجی: '+errs.join(' | '),'warn');
+ }finally{v5WorldBusy=false;if(btn){btn.disabled=false;btn.textContent='دریافت تازه اخبار و بازار جهانی';}}
+}
+async function v5RunBrowserDiagnostics(){
+ const out=[];const test=(name,fn)=>{try{const v=fn();out.push({name,ok:!!v,detail:v?'موفق':'ناموفق'});}catch(e){out.push({name,ok:false,detail:e.message||'خطا'});}};
+ test('JavaScript و DOM',()=>!!document.getElementById('worldExternalPanel'));
+ test('Fetch API',()=>typeof fetch==='function');test('AbortController',()=>typeof AbortController==='function');
+ test('LocalStorage نوشتن/خواندن',()=>{const k='v5_diag_'+Date.now();localStorage.setItem(k,'ok');const v=localStorage.getItem(k)==='ok';localStorage.removeItem(k);return v;});
+ test('Blob و دانلود CSV',()=>typeof Blob==='function'&&typeof URL.createObjectURL==='function');test('Visibility API',()=>typeof document.hidden==='boolean');test('قابلیت اتصال امن HTTPS',()=>location.protocol==='https:');
+ const box=$('v5DiagResults'),st=$('v5DiagStatus');if(st)st.textContent='آزمون‌های پایه انجام شد؛ در حال بررسی اتصال واقعی به منابع خارجی…';
+ const probe=async(name,url,validate)=>{const t=Date.now();try{const data=await getJSON(url,10000);const ok=!!validate(data);out.push({name,ok,detail:(ok?'پاسخ معتبر':'ساختار پاسخ نامعتبر')+' · '+fa(Date.now()-t)+' میلی‌ثانیه'});}catch(e){out.push({name,ok:false,detail:e.name==='AbortError'?'مهلت اتصال تمام شد':(e.message||'خطای شبکه')});}};
+ const probeText=async(name,url,validate)=>{const t=Date.now();try{const data=await getText(url,10000);const ok=!!validate(data);out.push({name,ok,detail:(ok?'پاسخ CSV معتبر':'ساختار CSV نامعتبر')+' · '+fa(Date.now()-t)+' میلی‌ثانیه'});}catch(e){out.push({name,ok:false,detail:e.name==='AbortError'?'مهلت اتصال تمام شد':(e.message||'خطای شبکه')});}};
+ await Promise.all([
+  probe('اتصال زنده نوبیتکس · آمار بازار', API+'/market/stats',d=>d?.status==='ok'&&!!d?.stats&&Object.keys(d.stats).length>0),
+  probe('اتصال زنده نوبیتکس · دفتر سفارش', API+'/v3/orderbook/all',d=>d?.status==='ok'&&Object.values(d).some(b=>b&&Array.isArray(b.asks)&&Array.isArray(b.bids))),
+  probe('اتصال واقعی CoinGecko', 'https://api.coingecko.com/api/v3/global',d=>!!d?.data?.total_market_cap?.usd),
+  probe('اتصال واقعی GDELT', 'https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:'(cryptocurrency OR "artificial intelligence" OR GPU)',mode:'ArtList',format:'json',maxrecords:'3',timespan:'24h',sort:'DateDesc'}).toString(),d=>Array.isArray(d?.articles)),
+  probeText('اتصال واقعی ECB', 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&lastNObservations=1',d=>d.includes('OBS_VALUE')&&d.split(/\r?\n/).length>=2),
+  probe('اتصال واقعی World Bank', 'https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1',d=>Array.isArray(d)&&Array.isArray(d[1]))
+ ]);
+ const ok=out.filter(x=>x.ok).length;
+ if(box)box.innerHTML=out.map(x=>`<div style="margin:5px 0" class="${x.ok?'good':'bad'}">${x.ok?'✓':'✕'} ${esc(x.name)}: ${esc(x.detail)}</div>`).join('')+'<div class="small" style="margin-top:8px">این تست اتصال شبکه را در همین لحظه و از همین مرورگر می‌سنجد؛ رفتار واقعی Safari هنگام قفل صفحه، رفتن به پس‌زمینه، محدودیت حافظه و اجرای طولانی‌مدت را تأیید نمی‌کند. برای تأیید نهایی، همین صفحه باید روی iPhone/Safari باز بماند و نتیجهٔ این تست به‌همراه چند دقیقه به‌روزرسانی واقعی بررسی شود.</div>';
+ if(st)st.textContent=fa(ok)+' از '+fa(out.length)+' آزمون پایه و شبکه موفق بود.';
+ return out;
+}
+function v5CandleOnlyBacktest(){
+ const tradesOut=[];let marketsTested=0,candlesUsed=0,marketsSkippedGap=0,marketsSkippedBad=0,duplicateCandles=0,invalidCandles=0;
+ // مرتب‌سازی زمانی و حذف timestamp تکراری؛ از کندل ناقص/خراب هم استفاده نمی‌شود.
+ const cleanCandles={};for(const m of markets){const raw=candles[m.key];if(!Array.isArray(raw))continue;const valid=raw.filter(c=>{const ok=c&&Number.isFinite(c.t)&&Number.isFinite(c.o)&&Number.isFinite(c.h)&&Number.isFinite(c.l)&&Number.isFinite(c.c)&&Number.isFinite(c.v)&&c.o>0&&c.h>0&&c.l>0&&c.c>0&&c.v>=0&&c.h>=Math.max(c.o,c.c,c.l)&&c.l<=Math.min(c.o,c.c,c.h);if(!ok)invalidCandles++;return ok;}).sort((a,b)=>a.t-b.t);const unique=[];for(const c of valid){if(unique.length&&unique[unique.length-1].t===c.t){unique[unique.length-1]=c;duplicateCandles++;}else unique.push(c);}cleanCandles[m.key]=unique;}
+ for(const m of markets){
+  const cs=cleanCandles[m.key];if(!Array.isArray(cs)||cs.length<MIN_CANDLES+2){if(Array.isArray(cs)&&cs.length)marketsSkippedBad++;continue;}
+  // کندل ۱۵دقیقه‌ای باید دقیقاً با فاصله ۹۰۰ ثانیه ادامه یابد؛ حتی یک کندل مفقود می‌تواند زمان نگهداری و خروج را منحرف کند.
+  let hasGap=false;for(let q=1;q<cs.length;q++){if(cs[q].t-cs[q-1].t!==900){hasGap=true;break;}}
+  if(hasGap){marketsSkippedGap++;continue;}
+  marketsTested++;candlesUsed+=cs.length;const splitAt=Math.max(MIN_CANDLES+1,Math.floor(cs.length*.7));let i=MIN_CANDLES-1;
+  while(i<cs.length-1){
+   const hist=cs.slice(0,i+1),z=metrics(hist);if(!z){i++;continue;}
+   // امتیاز مستقلِ کندل‌محور؛ فقط داده‌های تا پایان کندل i استفاده می‌شود.
+   let score=0;
+   if(z.trend>0)score+=2;else if(z.trend<0)score-=2;
+   if(z.trend1h>0)score+=2;else if(z.trend1h<0)score-=2;
+   score+=z.lastClose>z.ema9?1:-1;score+=z.lastClose>z.ema21?1:-1;
+   if(z.ema9Slope>0.03)score++;else if(z.ema9Slope< -0.03)score--;
+   if(z.ema21Slope>0.02)score++;else if(z.ema21Slope< -0.02)score--;
+   if(z.rsi>=52&&z.rsi<=68)score++;else if(z.rsi<43||z.rsi>78)score--;
+   if(z.volumeRatio>=1.25&&z.change15>=0)score++;
+   if(z.failedBreakoutUp)score-=2;else if(z.breakoutUp&&z.volumeRatio>=1.1)score+=2;
+   if(z.failedBreakoutDown)score+=2;else if(z.breakoutDown&&z.volumeRatio>=1.1)score-=2;
+   if(z.change15>2.2)score-=2;
+   if(z.atrPct>4.5)score=0;
+   if(score>=4){
+    const entryIndex=i+1,entry=cs[entryIndex]?.o;
+    if(!(entry>0)){i++;continue;}
+    const segment=entryIndex<splitAt?'train':'test';
+    const stop=entry*(1-cfg.stopLoss/100),target=entry*(1+cfg.takeProfit/100);
+    const maxBars=Math.max(1,Math.ceil(cfg.maxHold/15));
+    let exitIndex=Math.min(cs.length-1,entryIndex+maxBars-1),exit=cs[exitIndex].c,reason=(entryIndex+maxBars-1>=cs.length?'پایان داده در دسترس':'پایان حداکثر زمان');
+    for(let j=entryIndex;j<=exitIndex;j++){
+     const bar=cs[j],hitStop=bar.l<=stop,hitTarget=bar.h>=target;
+     // اگر در یک کندل هر دو سطح لمس شوند، برای جلوگیری از خوش‌بینی، حد ضرر زودتر فرض می‌شود.
+     if(hitStop){exit=stop;exitIndex=j;reason='حد ضرر';break;}
+     if(hitTarget){exit=target;exitIndex=j;reason='حد سود';break;}
+    }
+    // معامله‌ای که از مرز توسعه/آزمون عبور کند حذف می‌شود. در این حالت، بخش آزمون از نخستین کندل مستقل خود آغاز می‌شود؛ خروج فرضی معاملهٔ توسعه نباید سیگنال‌های آزمون را حذف کند.
+    const crossedBoundary=(entryIndex<splitAt&&exitIndex>=splitAt);
+    const sameSegment=(entryIndex<splitAt&&exitIndex<splitAt)||(entryIndex>=splitAt&&exitIndex>=splitAt);
+    if(exit>0&&sameSegment){const net=calcNet(entry,exit);tradesOut.push({symbol:m.symbol,at:cs[exitIndex].t,entryAt:cs[entryIndex].t,net,score,segment,reason,barsHeld:exitIndex-entryIndex+1});}
+    if(crossedBoundary){i=splitAt-1;continue;}
+    i=Math.max(i+1,exitIndex+1); // جلوگیری از هم‌پوشانی معاملات در یک بازار.
+   }else i++;
+  }
+ }
+ const n=tradesOut.length,w=tradesOut.filter(t=>t.net>0).length,loss=tradesOut.filter(t=>t.net<0);
+ const winVals=tradesOut.filter(t=>t.net>0).map(t=>t.net),lossVals=loss.map(t=>t.net);
+ const grossWin=winVals.reduce((a,t)=>a+t,0),grossLoss=Math.abs(lossVals.reduce((a,t)=>a+t,0));
+ const avg=n?tradesOut.reduce((a,t)=>a+t.net,0)/n:0,avgWin=winVals.length?grossWin/winVals.length:0,avgLoss=lossVals.length?lossVals.reduce((a,t)=>a+t,0)/lossVals.length:0;
+ const pf=grossLoss>0?grossWin/grossLoss:(grossWin>0?Infinity:null);
+ // بازده مرکب و افت سرمایه حذف شدند: بدون مدل تخصیص سرمایه/مارجین و mark-to-market، محاسبه آن‌ها گمراه‌کننده بود.
+ const expectancy=avg;
+ function segmentStats(segment){const ts=tradesOut.filter(t=>t.segment===segment),wins=ts.filter(t=>t.net>0),losses=ts.filter(t=>t.net<0),gw=wins.reduce((a,t)=>a+t.net,0),gl=Math.abs(losses.reduce((a,t)=>a+t.net,0));return {n:ts.length,winRate:ts.length?wins.length/ts.length*100:null,expectancy:ts.length?ts.reduce((a,t)=>a+t.net,0)/ts.length:null,pf:gl>0?gw/gl:(gw>0?Infinity:null)};}
+ const train=segmentStats('train'),test=segmentStats('test');
+ // معیار مبنا: خرید در ابتدای بخش آزمون و نگهداری تا انتهای همان بخش؛ با همان هزینه رفت‌وبرگشت.
+ const bhReturns=[];for(const m of markets){const cs=cleanCandles[m.key];if(!Array.isArray(cs)||cs.length<MIN_CANDLES+2)continue;let gap=false;for(let q=1;q<cs.length;q++){if(cs[q].t-cs[q-1].t!==900){gap=true;break;}}if(gap)continue;const splitAt=Math.max(MIN_CANDLES+1,Math.floor(cs.length*.7));if(splitAt>=cs.length)continue;const entry=cs[splitAt].o,exit=cs[cs.length-1].c;if(entry>0&&exit>0)bhReturns.push(calcNet(entry,exit));}
+ const buyHold=bhReturns.length?bhReturns.reduce((a,v)=>a+v,0)/bhReturns.length:null;
+ // سبد مستقل بخش آزمون خارج از نمونه: سرمایه نقدی مشترک، سقف تخصیص ثابت برای هر معامله و محدودیت تعداد موقعیت.
+ // رویدادهای خروج تا زمان ورود بعدی تسویه می‌شوند؛ معاملات هم‌زمان در بازارهای مختلف از نقد مشترک استفاده می‌کنند.
+ function simulatePortfolio(segmentName){
+  const initial=cfg.capital*cfg.maxPositions;let cash=initial,peak=initial,maxDD=0,accepted=0,rejected=0,maxOpen=0;const active=[];
+  const candidates=tradesOut.filter(t=>t.segment===segmentName).slice().sort((a,b)=>a.entryAt-b.entryAt||(Number(b.score)||0)-(Number(a.score)||0)||String(a.symbol).localeCompare(String(b.symbol)));
+  function settleUntil(ts){const due=active.filter(x=>x.at<=ts).sort((a,b)=>a.at-b.at);let i=0;while(i<due.length){const stamp=due[i].at;let j=i;while(j<due.length&&due[j].at===stamp){const x=due[j];cash+=x.allocated*(1+x.net/100);const ix=active.indexOf(x);if(ix>=0)active.splice(ix,1);j++;}const realizedEquity=cash+active.reduce((sum,pos)=>sum+pos.allocated,0);peak=Math.max(peak,realizedEquity);maxDD=Math.max(maxDD,peak-realizedEquity);i=j;}}
+  for(const tr of candidates){settleUntil(tr.entryAt);if(active.length>=cfg.maxPositions){rejected++;continue;}const allocation=Math.min(cfg.capital,cash);if(allocation<Math.min(5,cfg.capital)){rejected++;continue;}cash-=allocation;active.push({at:tr.at,allocated:allocation,net:tr.net});accepted++;maxOpen=Math.max(maxOpen,active.length);}
+  settleUntil(Infinity);
+  const pnl=cash-initial;return {initial,equity:cash,pnl,returnPct:initial>0?pnl/initial*100:0,maxRealizedDrawdown:maxDD,accepted,rejected,maxConcurrent:maxOpen};
+ }
+ const portfolioTest=simulatePortfolio('test');
+
+ const showSeg=x=>'تعداد '+fa(x.n)+'، برد '+(x.winRate===null?'—':fa(x.winRate.toFixed(1))+'٪')+'، امیدریاضی هر معامله '+(x.expectancy===null?'—':fa(x.expectancy.toFixed(3))+'٪')+'، PF '+(x.pf===null?'—':x.pf===Infinity?'بدون زیان ثبت‌شده':fa(x.pf.toFixed(2)));
+ const result=$('v5BacktestResult');if(result){result.textContent='بازارها: '+fa(marketsTested)+' · کندل‌ها: '+fa(candlesUsed)+' · کل معاملات: '+fa(n)+' · برد کل: '+(n?fa((w/n*100).toFixed(1))+'٪':'—')+' · میانگین برد: '+(winVals.length?fa(avgWin.toFixed(3))+'٪':'—')+' · میانگین باخت: '+(lossVals.length?fa(avgLoss.toFixed(3))+'٪':'—')+' · بازارهای حذف‌شده به‌علت فاصله غیرعادی کندل (غیر از ۱۵ دقیقه): '+fa(marketsSkippedGap)+' · بازارهای دارای کندل ناکافی: '+fa(marketsSkippedBad)+' · کندل‌های تکراری حذف‌شده: '+fa(duplicateCandles)+' · ردیف‌های کندل نامعتبر: '+fa(invalidCandles)+' · خروج‌ها: '+fa(tradesOut.filter(t=>t.reason==='حد ضرر').length)+' حدضرر / '+fa(tradesOut.filter(t=>t.reason==='حد سود').length)+' حدسود. تفکیک زمانی ۷۰/۳۰ برای هر بازار — توسعه: '+showSeg(train)+'؛ آزمون خارج از نمونه: '+showSeg(test)+'. معیار ساده خرید و نگهداری در بخش آزمون: '+(buyHold===null?'داده کافی نیست':fa(buyHold.toFixed(2))+'٪ میانگین بازده خالص '+fa(bhReturns.length)+' بازار')+'. شبیه‌سازی سبد مشترک فقط برای بخش آزمون خارج از نمونه: سرمایه آغازین '+fa(portfolioTest.initial.toFixed(2))+' USDT، سود/زیان تحقق‌یافته '+fa(portfolioTest.pnl.toFixed(2))+' USDT ('+fa(portfolioTest.returnPct.toFixed(2))+'٪)، افت از اوج تحقق‌یافته '+fa(portfolioTest.maxRealizedDrawdown.toFixed(2))+' USDT، معاملات پذیرفته‌شده '+fa(portfolioTest.accepted)+'، ردشده به‌علت محدودیت سرمایه/تعداد '+fa(portfolioTest.rejected)+'، بیشترین موقعیت هم‌زمان '+fa(portfolioTest.maxConcurrent)+'. افت شناور معاملات باز در این معیار نیست؛ ورودهای هم‌زمان بر اساس امتیاز فنی و سپس نماد مرتب می‌شوند و خروج‌های هم‌زمان یکجا تسویه می‌شوند. آزمون کندل‌محور جایگزین شبیه‌سازی دفتر سفارش یا تست اجرای واقعی نیست.';}
+ const oosWeak=test.n<30||marketsTested<5;const status=$('v5BacktestStatus');if(status)status.textContent=n?(oosWeak?'آزمون اجرا شد، اما نمونه خارج از آزمون کوچک است؛ نتیجه برای تصمیم‌گیری کافی نیست. ':'آزمون تمام شد؛ نتایج توسعه و آزمون خارج از نمونه جدا شده‌اند. ')+'داده فقط از کندل‌های ذخیره‌شده فعلی و پنجره درخواستی ۳۰روزه است، اما ممکن است API داده کمتری برگرداند.':'کندل کافی یا سیگنال واجد شرایط پیدا نشد.';if(result&&oosWeak)result.textContent+=' هشدار اعتبار: برای ارزیابی اولیه حداقل ۳۰ معامله خارج از نمونه و ۵ بازار لازم است؛ داده فعلی ممکن است این شرط را نداشته باشد.';
+ return {marketsTested,marketsSkippedGap,marketsSkippedBad,duplicateCandles,invalidCandles,candlesUsed,trades:n,wins:w,avg,avgWin,avgLoss,expectancy,pf,train,test,buyHold,buyHoldMarkets:bhReturns.length,portfolioTest,capitalModel:'shared cash, fixed per-trade cap, max concurrent positions; realized drawdown only'};
+}
+function v5ResolveForecasts(){const now=Date.now();let changed=false;const maxLate=2*60*1000;for(const f of v5Forecasts){if(f.resolved||f.status==='stale'||now<f.at+f.horizonMs)continue;const target=f.at+f.horizonMs;const m=findMarketForRecord({key:f.key,symbol:f.symbol});if(now>target+maxLate){f.status='stale';f.resolved=true;f.staleReason='قیمت تازه در بازه مجاز پس از افق ۱۵ دقیقه دریافت نشد';f.resolvedAt=now;changed=true;continue;}if(!m||!Number.isFinite(m.last)||m.last<=0||m.updated<target||now-m.updated>90000)continue;const delta=(m.last/f.price-1)*100;f.outcome=delta>.15?'بالا':delta<-.15?'پایین':'تقریباً ثابت';f.actualChangePct=delta;f.hit=(f.direction==='تمایل صعودی'&&delta>.15)||(f.direction==='تمایل نزولی'&&delta<-.15)||(f.direction==='خنثی / نامشخص'&&Math.abs(delta)<=.15);f.status='resolved';f.resolved=true;f.resolvedAt=now;changed=true;}if(changed)v5Save();}
+$('v5SaveForecast')?.addEventListener('click',()=>{const now=Date.now();let added=0;for(const a of analyses){const d=v5Direction(a);if(!a.book||!d||!Number.isFinite(a.last)||a.last<=0)continue;const key=(a.key||a.symbol)+'|'+Math.floor(now/60000);if(v5Forecasts.some(f=>f.snapshotKey===key))continue;v5Forecasts.push({id:'f5-'+now+'-'+(a.key||a.symbol), snapshotKey:key,at:now,symbol:a.symbol,key:a.key,price:a.last,direction:d.dir,score:d.score,riskLevel:v5Risk(a).level,riskScore:v5Risk(a).score,riskReason:v5Risk(a).reason,horizonMs:15*60*1000,model:'v5-rule-experimental-25',resolved:false});added++;}v5Forecasts=v5Forecasts.slice(-3000);v5LastForecast=now;v5Save();$('v5ForecastStatus').textContent=added?('تعداد '+fa(added)+' snapshot جدید ثبت شد؛ ارزیابی پس از ۱۵ دقیقه و دریافت قیمت تازه انجام می‌شود.'):'در حال حاضر داده معتبر کافی برای ثبت snapshot وجود ندارد.';v5Render();});
+$('v5ExportForecast')?.addEventListener('click',v5ExportForecasts);
+$('v5RunBacktest')?.addEventListener('click',v5CandleOnlyBacktest);
+$('v5AddNews')?.addEventListener('click',()=>{const title=$('v5NewsTitle').value.trim();if(!title){$('v5NewsStatus').textContent='عنوان رویداد را وارد کن.';return;}v5News.push({title,source:$('v5NewsSource').value.trim(),impact:$('v5NewsImpact').value,asset:$('v5NewsAsset').value.trim(),at:Date.now()});v5News=v5News.slice(-200);v5Save();$('v5NewsTitle').value='';v5Render();$('v5NewsStatus').textContent='رویداد در دفتر پژوهشی محلی ثبت شد.';});
+
+
+</script></body></html>
