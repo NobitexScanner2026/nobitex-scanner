@@ -49,6 +49,23 @@ let v5Forecasts=[],v5News=[],v5Rotation=0,v5LastForecast=0,paperAuto=false,v5Boo
 let v5WorldArticles=[],v5WorldFetchedAt=0,v5WorldErrors=[],v5WorldBusy=false;
 let v5WorldSourceState={coingecko:{ok:false,at:0,detail:'هنوز دریافت نشده'},gdelt:{ok:false,at:0,detail:'هنوز دریافت نشده'},ecb:{ok:false,at:0,detail:'هنوز دریافت نشده'},worldbank:{ok:false,at:0,detail:'هنوز دریافت نشده'}};
 let v5MacroFetchedAt=0;
+const V5_AI_ASSETS=[
+ {bases:['tao'],name:'Bittensor',area:'شبکه و بازار خدمات هوش مصنوعی',kind:'AI بومی'},
+ {bases:['render','rndr'],name:'Render',area:'رایانش GPU و رندرینگ',kind:'محاسبات AI'},
+ {bases:['fet','asi'],name:'Artificial Superintelligence Alliance',area:'عامل‌های هوشمند و زیرساخت AI',kind:'عامل‌های AI'},
+ {bases:['virtual'],name:'Virtuals Protocol',area:'اقتصاد عامل‌های هوشمند',kind:'عامل‌های AI'},
+ {bases:['near'],name:'NEAR',area:'بلاک‌چین و زیرساخت برنامه‌های AI',kind:'زیرساخت'},
+ {bases:['akt'],name:'Akash Network',area:'بازار رایانش ابری غیرمتمرکز',kind:'محاسبات AI'},
+ {bases:['icp'],name:'Internet Computer',area:'زیرساخت محاسباتی و برنامه‌های AI',kind:'زیرساخت'},
+ {bases:['grt'],name:'The Graph',area:'ایندکس‌گذاری و دسترسی به داده بلاک‌چین؛ مرتبط با داده AI',kind:'داده و زیرساخت'},
+ {bases:['fil'],name:'Filecoin',area:'ذخیره‌سازی غیرمتمرکز؛ زیرساخت داده',kind:'داده و زیرساخت'},
+ {bases:['ar'],name:'Arweave',area:'ذخیره‌سازی دائمی داده',kind:'داده و زیرساخت'},
+ {bases:['glm'],name:'Golem',area:'بازار محاسبات توزیع‌شده',kind:'محاسبات'},
+ {bases:['io'],name:'io.net',area:'تجمیع منابع GPU غیرمتمرکز',kind:'محاسبات AI'},
+ {bases:['aioz'],name:'AIOZ Network',area:'زیرساخت توزیع محتوا و محاسبات',kind:'زیرساخت'},
+ {bases:['wld'],name:'Worldcoin / World',area:'هویت دیجیتال؛ مجاور اکوسیستم AI',kind:'مجاور AI'}
+];
+
 function v5SetWorldSource(key,ok,detail){v5WorldSourceState[key]={ok,at:ok?Date.now():(v5WorldSourceState[key]?.at||0),detail:String(detail||'')};const box=$('v5WorldSourceStatus');if(!box)return;const labels={coingecko:'بازار جهانی CoinGecko',gdelt:'خبرها GDELT',ecb:'شاخص‌های ECB',worldbank:'تورم آمریکا World Bank'};box.innerHTML=Object.entries(v5WorldSourceState).map(([k,v])=>`<div class="${v.ok?'good':'warn'}">${v.ok?'✓':'!'} ${labels[k]}: ${esc(v.detail)}${v.at?' · آخرین موفقیت: '+esc(new Date(v.at).toLocaleString('fa-IR')):' · هنوز دریافت موفق نداشته'}</div>`).join('')+'<div class="small">در صورت خطای دریافت، اعداد باقی‌مانده از دریافت قبلی ممکن است هنوز دیده شوند؛ زمان آخرین موفقیت بالا ملاک تازگی است.</div>'; }
 const $=id=>document.getElementById(id);
 const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
@@ -153,10 +170,6 @@ function closeManually(id){const t=trades.find(x=>x.id===id);if(!t||t.status!=='
 function exportCSV(){const rows=[['symbol','market_key','status','entry_time','exit_time','entry_price','exit_price','capital_usdt','net_pct','net_usdt','exit_reason','score']];for(const t of trades){rows.push([t.symbol,t.key||'',t.status,new Date(t.entryAt).toISOString(),t.exitAt?new Date(t.exitAt).toISOString():'',t.entryPrice,t.exitPrice??'',t.capital,t.netPct??'',t.netUsdt??'',t.reason,t.score]);}const safe=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const csv='\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nobitex-v5-trades.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 function showSettings(){for(const k of Object.keys(DEFAULTS))$(k).value=cfg[k];$('paperAuto').checked=paperAuto;}
 function saveSettings(){const c={};for(const k of Object.keys(DEFAULTS))c[k]=num($(k).value);if(!validateCfg(c)){$('settingsMsg').textContent='یکی از مقادیر خارج از محدوده مجاز است.';return;}cfg=c;paperAuto=$('paperAuto').checked;save();$('settingsMsg').textContent='تنظیمات ذخیره شد؛ حالت معاملات خودکار فرضی '+(paperAuto?'روشن شد':'خاموش ماند')+'.';analyses=markets.map(analyze);render();}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
-$('refreshBtn').addEventListener('click',refresh);$('exportBtn').addEventListener('click',exportCSV);$('saveSettings').addEventListener('click',saveSettings);$('openRows').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)closeManually(b.dataset.close);});$('clearBtn').addEventListener('click',()=>{if(confirm('تاریخچه معاملات، پیش‌بینی‌ها و رویدادهای V5 پاک شود؟ تنظیمات و تاریخچه رصد AI حفظ می‌شوند؛ نسخه‌های قبلی دست‌نخورده می‌مانند.')){trades=[];v5Forecasts=[];v5News=[];save();render();v5Render();}});
-$('v5FetchWorld')?.addEventListener('click',v5FetchWorld);$('v5RunDiagnostics')?.addEventListener('click',v5RunBrowserDiagnostics);window.addEventListener('pagehide',()=>{try{save();}catch(e){}});window.addEventListener('beforeunload',()=>{try{save();}catch(e){}});
-loadSaved();showSettings();render();v5Render();refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastStats=0;lastBook=0;refresh();}});
 
 // V5: آزمایش جهت بازار، ثبت snapshot و دفتر رویداد؛ هیچ احتمال کالیبره‌ای ادعا نمی‌شود.
 function v5Direction(a){
@@ -210,22 +223,7 @@ function v5Risk(a){
 }
 function v5BuildForecasts(){for(const a of analyses){a.v5=v5Direction(a);a.v5Risk=v5Risk(a);} if(Date.now()-v5LastForecast>15*60*1000){const now=Date.now(),minute=Math.floor(now/60000);for(const a of analyses.filter(x=>x.book&&x.v5&&Number.isFinite(x.last)&&x.last>0)){const snapshotKey=(a.key||a.symbol)+'|'+minute;if(v5Forecasts.some(f=>f.snapshotKey===snapshotKey))continue;v5Forecasts.push({id:'f5-'+now+'-'+(a.key||a.symbol),snapshotKey,at:now,symbol:a.symbol,key:a.key,price:a.last,direction:a.v5.dir,score:a.v5.score,riskLevel:a.v5Risk.level,riskScore:a.v5Risk.score,riskReason:a.v5Risk.reason,horizonMs:15*60*1000,model:'v5-rule-experimental-25',resolved:false});}v5Forecasts=v5Forecasts.slice(-3000);v5LastForecast=now;v5Save();}}
 function v5Save(){try{localStorage.setItem(STORE,JSON.stringify({version:2,settings:cfg,trades:trades.slice(-1000),forecasts:v5Forecasts.slice(-3000),news:v5News.slice(-200),paperAuto,v5LastForecast,bookHistory:v5BookHistory,marketBaseline:v5MarketBaseline,newMarketWatch:v5NewMarketWatch,aiHistory:v5AIHistory}));}catch(e){setStatus('ذخیره اطلاعات نسخه ۵ ناموفق بود.','warn');}}
-const V5_AI_ASSETS=[
- {bases:['tao'],name:'Bittensor',area:'شبکه و بازار خدمات هوش مصنوعی',kind:'AI بومی'},
- {bases:['render','rndr'],name:'Render',area:'رایانش GPU و رندرینگ',kind:'محاسبات AI'},
- {bases:['fet','asi'],name:'Artificial Superintelligence Alliance',area:'عامل‌های هوشمند و زیرساخت AI',kind:'عامل‌های AI'},
- {bases:['virtual'],name:'Virtuals Protocol',area:'اقتصاد عامل‌های هوشمند',kind:'عامل‌های AI'},
- {bases:['near'],name:'NEAR',area:'بلاک‌چین و زیرساخت برنامه‌های AI',kind:'زیرساخت'},
- {bases:['akt'],name:'Akash Network',area:'بازار رایانش ابری غیرمتمرکز',kind:'محاسبات AI'},
- {bases:['icp'],name:'Internet Computer',area:'زیرساخت محاسباتی و برنامه‌های AI',kind:'زیرساخت'},
- {bases:['grt'],name:'The Graph',area:'ایندکس‌گذاری و دسترسی به داده بلاک‌چین؛ مرتبط با داده AI',kind:'داده و زیرساخت'},
- {bases:['fil'],name:'Filecoin',area:'ذخیره‌سازی غیرمتمرکز؛ زیرساخت داده',kind:'داده و زیرساخت'},
- {bases:['ar'],name:'Arweave',area:'ذخیره‌سازی دائمی داده',kind:'داده و زیرساخت'},
- {bases:['glm'],name:'Golem',area:'بازار محاسبات توزیع‌شده',kind:'محاسبات'},
- {bases:['io'],name:'io.net',area:'تجمیع منابع GPU غیرمتمرکز',kind:'محاسبات AI'},
- {bases:['aioz'],name:'AIOZ Network',area:'زیرساخت توزیع محتوا و محاسبات',kind:'زیرساخت'},
- {bases:['wld'],name:'Worldcoin / World',area:'هویت دیجیتال؛ مجاور اکوسیستم AI',kind:'مجاور AI'}
-];
+
 function v5RecordAIHistory(){
  const now=Date.now();
  for(const item of V5_AI_ASSETS){
@@ -479,6 +477,11 @@ $('v5SaveForecast')?.addEventListener('click',()=>{const now=Date.now();let adde
 $('v5ExportForecast')?.addEventListener('click',v5ExportForecasts);
 $('v5RunBacktest')?.addEventListener('click',v5CandleOnlyBacktest);
 $('v5AddNews')?.addEventListener('click',()=>{const title=$('v5NewsTitle').value.trim();if(!title){$('v5NewsStatus').textContent='عنوان رویداد را وارد کن.';return;}v5News.push({title,source:$('v5NewsSource').value.trim(),impact:$('v5NewsImpact').value,asset:$('v5NewsAsset').value.trim(),at:Date.now()});v5News=v5News.slice(-200);v5Save();$('v5NewsTitle').value='';v5Render();$('v5NewsStatus').textContent='رویداد در دفتر پژوهشی محلی ثبت شد.';});
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+$('refreshBtn').addEventListener('click',refresh);$('exportBtn').addEventListener('click',exportCSV);$('saveSettings').addEventListener('click',saveSettings);$('openRows').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)closeManually(b.dataset.close);});$('clearBtn').addEventListener('click',()=>{if(confirm('تاریخچه معاملات، پیش‌بینی‌ها و رویدادهای V5 پاک شود؟ تنظیمات و تاریخچه رصد AI حفظ می‌شوند؛ نسخه‌های قبلی دست‌نخورده می‌مانند.')){trades=[];v5Forecasts=[];v5News=[];save();render();v5Render();}});
+$('v5FetchWorld')?.addEventListener('click',v5FetchWorld);$('v5RunDiagnostics')?.addEventListener('click',v5RunBrowserDiagnostics);window.addEventListener('pagehide',()=>{try{save();}catch(e){}});window.addEventListener('beforeunload',()=>{try{save();}catch(e){}});
+loadSaved();showSettings();render();v5Render();refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastStats=0;lastBook=0;refresh();}});
 
 
 </script></body></html>
